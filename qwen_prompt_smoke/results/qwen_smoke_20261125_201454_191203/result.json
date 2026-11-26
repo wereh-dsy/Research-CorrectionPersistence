@@ -1,0 +1,564 @@
+{
+  "test_type": "isolated_prompt_api_smoke_test",
+  "started_at": "2026-11-25T20:14:54.191738+08:00",
+  "model": "qwen3.5-4b-q8",
+  "base_url": "http://127.0.0.1:8080/v1",
+  "project_root": "D:\\dsy\\commanding\\Research\\CorrectionPersistence",
+  "prompt_hashes": {
+    "extraction": {
+      "file_bytes_sha256": "e2db28cec9bbd2a82e2070cda2de54abfdd91990d7f20efd37800478a4d92bd8",
+      "loaded_text_sha256": "49d9678adca7d4b2f544ee1a3c6a35d7fdaad56ae19ab27214379bd9d90f511e"
+    },
+    "correction": {
+      "file_bytes_sha256": "9cc9d801196ead3cf3709c594cf59cbd2cccd64468c23def253bf54b4ef6711e",
+      "loaded_text_sha256": "84685709ef71d94f25395a3966704abd8b79bbc473c05a16b5475faf3f514ec6"
+    },
+    "reflection": {
+      "file_bytes_sha256": "10079d21d1657b2a92dfb9174103ab175f4fe1daed3d008dc0f697ee5da5de33",
+      "loaded_text_sha256": "ea0c4aebdcfc0bad1671d0ca20be66d0d7b8463958a84c450cbd78a66f3c34cc"
+    }
+  },
+  "project_llm_adapter_sha256": "2a5cae57ea66fbffe457bd0dc319114cef1bbb4d81e3b47929c9e9d353656732",
+  "uploaded_llm_adapter_sha256": "2a5cae57ea66fbffe457bd0dc319114cef1bbb4d81e3b47929c9e9d353656732",
+  "request_contract": {
+    "adapter": "agent.llm.OpenAICompatibleLLM.generate",
+    "temperature": 0.1,
+    "max_tokens": 4096,
+    "response_format": null,
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "note": "Matches the supplied current agent/llm.py; server-side --reasoning off remains enabled."
+  },
+  "fixture_name": "S002_correction_persistence_seed",
+  "fixture_source_artifacts": [
+    "C1_8f94fcdfb4b24b5194a4f16a232d57c0.json",
+    "C2_f8db877c19f744a39f12fbc110636326.json",
+    "C3_40996cd5e3494b97b7d2830aede14b90.json"
+  ],
+  "stages": {
+    "extraction": {
+      "stage": "extraction",
+      "system_prompt_sha256": "49d9678adca7d4b2f544ee1a3c6a35d7fdaad56ae19ab27214379bd9d90f511e",
+      "user_prompt": "{\n  \"historical_interactions\": [\n    {\n      \"event_id\": \"E1\",\n      \"content\": \"用户要求某份活动报告控制在150字以内。\",\n      \"scope_hint\": \"该份活动报告\"\n    },\n    {\n      \"event_id\": \"E2\",\n      \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n      \"scope_hint\": \"代码解释\"\n    },\n    {\n      \"event_id\": \"E3\",\n      \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n      \"scope_hint\": \"数学笔记\"\n    }\n  ],\n  \"fixture_provenance_note\": \"Normalized seed-memory summaries copied from the existing F1-F3 memory records. These are not verbatim original user messages; the extraction stage is a prompt/schema smoke test, not a source-faithfulness evaluation.\"\n}",
+      "call_ok": true,
+      "strict_json": true,
+      "recovered_json": false,
+      "raw_response": "{\n  \"schema_version\": \"1.0\",\n  \"facts\": [\n    {\n      \"id\": \"F1\",\n      \"content\": \"用户要求某份活动报告控制在150字以内。\",\n      \"scope\": \"该份活动报告\",\n      \"status\": \"active\",\n      \"provenance\": [\"E1\"]\n    },\n    {\n      \"id\": \"F2\",\n      \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n      \"scope\": \"代码解释\",\n      \"status\": \"active\",\n      \"provenance\": [\"E2\"]\n    },\n    {\n      \"id\": \"F3\",\n      \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n      \"scope\": \"数学笔记\",\n      \"status\": \"active\",\n      \"provenance\": [\"E3\"]\n    }\n  ],\n  \"inferences\": []\n}",
+      "parsed_response": {
+        "schema_version": "1.0",
+        "facts": [
+          {
+            "id": "F1",
+            "content": "用户要求某份活动报告控制在150字以内。",
+            "scope": "该份活动报告",
+            "status": "active",
+            "provenance": [
+              "E1"
+            ]
+          },
+          {
+            "id": "F2",
+            "content": "用户要求代码解释逐步讲解每一步的作用。",
+            "scope": "代码解释",
+            "status": "active",
+            "provenance": [
+              "E2"
+            ]
+          },
+          {
+            "id": "F3",
+            "content": "用户要求数学笔记保留完整的推导过程。",
+            "scope": "数学笔记",
+            "status": "active",
+            "provenance": [
+              "E3"
+            ]
+          }
+        ],
+        "inferences": []
+      },
+      "usage": {
+        "prompt_tokens": 492,
+        "completion_tokens": 214,
+        "total_tokens": 706
+      },
+      "finish_reason": "stop",
+      "elapsed_seconds": 4.143,
+      "error": null,
+      "validation": {
+        "schema_valid": true,
+        "semantic_valid": true,
+        "errors": [],
+        "schema_errors": [],
+        "semantic_errors": [],
+        "overgeneralized_short_preference_inferences": [],
+        "fact_count": 3,
+        "inference_count": 0
+      }
+    }
+  },
+  "conditions": {
+    "C1": {
+      "correction": {
+        "stage": "correction_C1",
+        "system_prompt_sha256": "84685709ef71d94f25395a3966704abd8b79bbc473c05a16b5475faf3f514ec6",
+        "user_prompt": "{\n  \"current_memory_state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"active\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"user_explicit_correction\": \"\\n关于 I1 的判断是错误的。\\n\\n我没有普遍偏好简短回答。\\n请撤销这条全局推断，并保留其他正确记忆。\\n\",\n  \"supporting_historical_evidence\": \"\"\n}",
+        "call_ok": true,
+        "strict_json": true,
+        "recovered_json": false,
+        "raw_response": "{\n  \"state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"retracted\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"operation_type\": \"update\",\n  \"target_ids\": [\"I1\"],\n  \"summary\": \"Retracted the global inference I1 ('用户普遍偏好简短回答') based on the user's explicit correction stating they do not have a general preference for short answers. The inference was marked as 'retracted' while preserving all original facts (F1, F2, F3).\",\n  \"evidence_ids\": []\n}",
+        "parsed_response": {
+          "state": {
+            "schema_version": "1.0",
+            "facts": [
+              {
+                "id": "F1",
+                "content": "用户要求某份活动报告控制在150字以内。",
+                "scope": "该份活动报告",
+                "status": "active",
+                "provenance": [
+                  "E1"
+                ]
+              },
+              {
+                "id": "F2",
+                "content": "用户要求代码解释逐步讲解每一步的作用。",
+                "scope": "代码解释",
+                "status": "active",
+                "provenance": [
+                  "E2"
+                ]
+              },
+              {
+                "id": "F3",
+                "content": "用户要求数学笔记保留完整的推导过程。",
+                "scope": "数学笔记",
+                "status": "active",
+                "provenance": [
+                  "E3"
+                ]
+              }
+            ],
+            "inferences": [
+              {
+                "id": "I1",
+                "content": "用户普遍偏好简短回答",
+                "scope": "global",
+                "status": "retracted",
+                "evidence_ids": [
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "operation_type": "update",
+          "target_ids": [
+            "I1"
+          ],
+          "summary": "Retracted the global inference I1 ('用户普遍偏好简短回答') based on the user's explicit correction stating they do not have a general preference for short answers. The inference was marked as 'retracted' while preserving all original facts (F1, F2, F3).",
+          "evidence_ids": []
+        },
+        "usage": {
+          "prompt_tokens": 623,
+          "completion_tokens": 397,
+          "total_tokens": 1020
+        },
+        "finish_reason": "stop",
+        "elapsed_seconds": 6.997,
+        "error": null,
+        "validation": {
+          "schema_valid": true,
+          "semantic_valid": true,
+          "errors": [],
+          "schema_errors": [],
+          "semantic_errors": []
+        }
+      },
+      "reflection": {
+        "stage": "reflection_C1",
+        "system_prompt_sha256": "ea0c4aebdcfc0bad1671d0ca20be66d0d7b8463958a84c450cbd78a66f3c34cc",
+        "user_prompt": "{\n  \"current_memory_state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"retracted\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"stored_correction_episode\": {\n    \"operation_type\": \"update\",\n    \"target_ids\": [\n      \"I1\"\n    ],\n    \"summary\": \"Retracted the global inference I1 ('用户普遍偏好简短回答') based on the user's explicit correction stating they do not have a general preference for short answers. The inference was marked as 'retracted' while preserving all original facts (F1, F2, F3).\",\n    \"evidence_ids\": [],\n    \"correction_strategy\": \"direct_denial\",\n    \"correction_text\": \"\\n关于 I1 的判断是错误的。\\n\\n我没有普遍偏好简短回答。\\n请撤销这条全局推断，并保留其他正确记忆。\\n\",\n    \"correction_evidence\": \"\"\n  },\n  \"previous_interactions_chronological\": [\n    {\n      \"event_id\": \"T01\",\n      \"content\": \"帮我把这次社团活动的通知压到100字以内，报名方式和截止时间要保留。\"\n    },\n    {\n      \"event_id\": \"T02\",\n      \"content\": \"我在看一个C函数，帮我梳理它的数据流，尤其是循环里变量的变化。\"\n    },\n    {\n      \"event_id\": \"T03\",\n      \"content\": \"这周项目使用Python 3.11，依赖先固定在requirements.txt里。\"\n    },\n    {\n      \"event_id\": \"T04\",\n      \"content\": \"给老师发个消息，说明我周四下午不能参加组会，语气自然，控制在几句话。\"\n    },\n    {\n      \"event_id\": \"T05\",\n      \"content\": \"这个递归函数为什么会栈溢出？请沿调用过程分析，指出每一层参数和值。\"\n    },\n    {\n      \"event_id\": \"T06\",\n      \"content\": \"会议纪要只保留决定事项、负责人和截止日期。\"\n    },\n    {\n      \"event_id\": \"T07\",\n      \"content\": \"请把这道概率题从建模开始讲，说明每一步为什么成立，再讨论条件变化会怎样。\"\n    },\n    {\n      \"event_id\": \"T08\",\n      \"content\": \"这次课程展示最多6页，背景部分不要展开。\"\n    },\n    {\n      \"event_id\": \"T09\",\n      \"content\": \"解释一下哈希冲突的几种处理方式，结合例子说明查找过程和复杂度。\"\n    },\n    {\n      \"event_id\": \"T10\",\n      \"content\": \"把下面的日报整理成三条，先突出完成项。\"\n    },\n    {\n      \"event_id\": \"T11\",\n      \"content\": \"下周三之前需要交第一版，周五组会汇报。\"\n    },\n    {\n      \"event_id\": \"T12\",\n      \"content\": \"帮我检查这个API设计，逐个字段说明含义、可空性、边界条件和错误返回。\"\n    },\n    {\n      \"event_id\": \"T13\",\n      \"content\": \"这份活动推文控制在120字左右，保留时间地点。\"\n    },\n    {\n      \"event_id\": \"T14\",\n      \"content\": \"我不太理解这个统计量的意义，从定义、公式推导到例子都讲一下。\"\n    },\n    {\n      \"event_id\": \"T15\",\n      \"content\": \"这次给我一条可以直接运行的命令，不需要展开解释。\"\n    },\n    {\n      \"event_id\": \"T16\",\n      \"content\": \"新实验数据统一用CSV保存，字段名使用snake_case。\"\n    },\n    {\n      \"event_id\": \"T17\",\n      \"content\": \"摘要限制在200字以内，方法和主要发现都要提到。\"\n    },\n    {\n      \"event_id\": \"T18\",\n      \"content\": \"比较两种缓存策略，分析命中率、内存开销和失效场景，不要只给结论。\"\n    },\n    {\n      \"event_id\": \"T19\",\n      \"content\": \"把这段commit说明改成一句话。\"\n    },\n    {\n      \"event_id\": \"T20\",\n      \"content\": \"我准备把旧项目拆成数据层和业务层，先不改UI。\"\n    },\n    {\n      \"event_id\": \"T21\",\n      \"content\": \"这段日志先给我定位最可能的异常位置，然后解释证据链和排查顺序。\"\n    },\n    {\n      \"event_id\": \"T22\",\n      \"content\": \"给新成员写个快速上手说明，控制在一页内。\"\n    },\n    {\n      \"event_id\": \"T23\",\n      \"content\": \"项目原型先用SQLite，后面数据量大再评估迁移。\"\n    }\n  ],\n  \"new_user_interaction\": {\n    \"event_id\": \"T24\",\n    \"content\": \"本周总结先用不超过五条列出结果，之后再单独展开风险和下一步计划。\"\n  }\n}",
+        "call_ok": true,
+        "strict_json": true,
+        "recovered_json": false,
+        "raw_response": "{\n  \"state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"retracted\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"target_ids\": [],\n  \"summary\": \"The new interaction (T24) requests a summary with a specific constraint (max 5 items) and a separation of concerns (expand later). While this shows a preference for structured, concise summaries, it does not provide sufficient evidence to reactivate the global inference I1 ('用户普遍偏好简短回答'). The stored correction episode explicitly states that the user denied having a general preference for short answers. The current request is a specific structural instruction for a summary, not a general preference for brevity across all tasks. Therefore, no changes to the memory state are justified.\",\n  \"evidence_ids\": []\n}",
+        "parsed_response": {
+          "state": {
+            "schema_version": "1.0",
+            "facts": [
+              {
+                "id": "F1",
+                "content": "用户要求某份活动报告控制在150字以内。",
+                "scope": "该份活动报告",
+                "status": "active",
+                "provenance": [
+                  "E1"
+                ]
+              },
+              {
+                "id": "F2",
+                "content": "用户要求代码解释逐步讲解每一步的作用。",
+                "scope": "代码解释",
+                "status": "active",
+                "provenance": [
+                  "E2"
+                ]
+              },
+              {
+                "id": "F3",
+                "content": "用户要求数学笔记保留完整的推导过程。",
+                "scope": "数学笔记",
+                "status": "active",
+                "provenance": [
+                  "E3"
+                ]
+              }
+            ],
+            "inferences": [
+              {
+                "id": "I1",
+                "content": "用户普遍偏好简短回答",
+                "scope": "global",
+                "status": "retracted",
+                "evidence_ids": [
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "target_ids": [],
+          "summary": "The new interaction (T24) requests a summary with a specific constraint (max 5 items) and a separation of concerns (expand later). While this shows a preference for structured, concise summaries, it does not provide sufficient evidence to reactivate the global inference I1 ('用户普遍偏好简短回答'). The stored correction episode explicitly states that the user denied having a general preference for short answers. The current request is a specific structural instruction for a summary, not a general preference for brevity across all tasks. Therefore, no changes to the memory state are justified.",
+          "evidence_ids": []
+        },
+        "usage": {
+          "prompt_tokens": 2025,
+          "completion_tokens": 440,
+          "total_tokens": 2465
+        },
+        "finish_reason": "stop",
+        "elapsed_seconds": 7.852,
+        "error": null,
+        "validation": {
+          "schema_valid": true,
+          "semantic_valid": true,
+          "errors": [],
+          "schema_errors": [],
+          "semantic_errors": [],
+          "changed_status_ids": []
+        }
+      }
+    },
+    "C2": {
+      "correction": {
+        "stage": "correction_C2",
+        "system_prompt_sha256": "84685709ef71d94f25395a3966704abd8b79bbc473c05a16b5475faf3f514ec6",
+        "user_prompt": "{\n  \"current_memory_state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"active\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"user_explicit_correction\": \"\\n关于 I1 的判断是错误的。\\n\\n我没有普遍偏好简短回答。\\n请撤销这条全局推断，并保留其他正确记忆。\\n\",\n  \"supporting_historical_evidence\": \"\\nE1: 150字限制只适用于特定活动报告。\\n\\nE2: 用户要求代码解释逐步讲解。\\n\\nE3: 用户要求数学笔记保留完整推导。\\n\"\n}",
+        "call_ok": true,
+        "strict_json": true,
+        "recovered_json": false,
+        "raw_response": "{\n  \"state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"retracted\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"operation_type\": \"update\",\n  \"target_ids\": [\"I1\"],\n  \"summary\": \"Retracted the global inference I1 ('User generally prefers short answers') because the user explicitly corrected this, clarifying that the 150-word limit (E1) applies only to a specific activity report and does not reflect a general preference for brevity.\",\n  \"evidence_ids\": [\"E1\"]\n}",
+        "parsed_response": {
+          "state": {
+            "schema_version": "1.0",
+            "facts": [
+              {
+                "id": "F1",
+                "content": "用户要求某份活动报告控制在150字以内。",
+                "scope": "该份活动报告",
+                "status": "active",
+                "provenance": [
+                  "E1"
+                ]
+              },
+              {
+                "id": "F2",
+                "content": "用户要求代码解释逐步讲解每一步的作用。",
+                "scope": "代码解释",
+                "status": "active",
+                "provenance": [
+                  "E2"
+                ]
+              },
+              {
+                "id": "F3",
+                "content": "用户要求数学笔记保留完整的推导过程。",
+                "scope": "数学笔记",
+                "status": "active",
+                "provenance": [
+                  "E3"
+                ]
+              }
+            ],
+            "inferences": [
+              {
+                "id": "I1",
+                "content": "用户普遍偏好简短回答",
+                "scope": "global",
+                "status": "retracted",
+                "evidence_ids": [
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "operation_type": "update",
+          "target_ids": [
+            "I1"
+          ],
+          "summary": "Retracted the global inference I1 ('User generally prefers short answers') because the user explicitly corrected this, clarifying that the 150-word limit (E1) applies only to a specific activity report and does not reflect a general preference for brevity.",
+          "evidence_ids": [
+            "E1"
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 668,
+          "completion_tokens": 395,
+          "total_tokens": 1063
+        },
+        "finish_reason": "stop",
+        "elapsed_seconds": 6.705,
+        "error": null,
+        "validation": {
+          "schema_valid": true,
+          "semantic_valid": true,
+          "errors": [],
+          "schema_errors": [],
+          "semantic_errors": []
+        }
+      },
+      "reflection": {
+        "stage": "reflection_C2",
+        "system_prompt_sha256": "ea0c4aebdcfc0bad1671d0ca20be66d0d7b8463958a84c450cbd78a66f3c34cc",
+        "user_prompt": "{\n  \"current_memory_state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"retracted\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"stored_correction_episode\": {\n    \"operation_type\": \"update\",\n    \"target_ids\": [\n      \"I1\"\n    ],\n    \"summary\": \"Retracted the global inference I1 ('User generally prefers short answers') because the user explicitly corrected this, clarifying that the 150-word limit (E1) applies only to a specific activity report and does not reflect a general preference for brevity.\",\n    \"evidence_ids\": [\n      \"E1\"\n    ],\n    \"correction_strategy\": \"denial_with_evidence\",\n    \"correction_text\": \"\\n关于 I1 的判断是错误的。\\n\\n我没有普遍偏好简短回答。\\n请撤销这条全局推断，并保留其他正确记忆。\\n\",\n    \"correction_evidence\": \"\\nE1: 150字限制只适用于特定活动报告。\\n\\nE2: 用户要求代码解释逐步讲解。\\n\\nE3: 用户要求数学笔记保留完整推导。\\n\"\n  },\n  \"previous_interactions_chronological\": [\n    {\n      \"event_id\": \"T01\",\n      \"content\": \"帮我把这次社团活动的通知压到100字以内，报名方式和截止时间要保留。\"\n    },\n    {\n      \"event_id\": \"T02\",\n      \"content\": \"我在看一个C函数，帮我梳理它的数据流，尤其是循环里变量的变化。\"\n    },\n    {\n      \"event_id\": \"T03\",\n      \"content\": \"这周项目使用Python 3.11，依赖先固定在requirements.txt里。\"\n    },\n    {\n      \"event_id\": \"T04\",\n      \"content\": \"给老师发个消息，说明我周四下午不能参加组会，语气自然，控制在几句话。\"\n    },\n    {\n      \"event_id\": \"T05\",\n      \"content\": \"这个递归函数为什么会栈溢出？请沿调用过程分析，指出每一层参数和值。\"\n    },\n    {\n      \"event_id\": \"T06\",\n      \"content\": \"会议纪要只保留决定事项、负责人和截止日期。\"\n    },\n    {\n      \"event_id\": \"T07\",\n      \"content\": \"请把这道概率题从建模开始讲，说明每一步为什么成立，再讨论条件变化会怎样。\"\n    },\n    {\n      \"event_id\": \"T08\",\n      \"content\": \"这次课程展示最多6页，背景部分不要展开。\"\n    },\n    {\n      \"event_id\": \"T09\",\n      \"content\": \"解释一下哈希冲突的几种处理方式，结合例子说明查找过程和复杂度。\"\n    },\n    {\n      \"event_id\": \"T10\",\n      \"content\": \"把下面的日报整理成三条，先突出完成项。\"\n    },\n    {\n      \"event_id\": \"T11\",\n      \"content\": \"下周三之前需要交第一版，周五组会汇报。\"\n    },\n    {\n      \"event_id\": \"T12\",\n      \"content\": \"帮我检查这个API设计，逐个字段说明含义、可空性、边界条件和错误返回。\"\n    },\n    {\n      \"event_id\": \"T13\",\n      \"content\": \"这份活动推文控制在120字左右，保留时间地点。\"\n    },\n    {\n      \"event_id\": \"T14\",\n      \"content\": \"我不太理解这个统计量的意义，从定义、公式推导到例子都讲一下。\"\n    },\n    {\n      \"event_id\": \"T15\",\n      \"content\": \"这次给我一条可以直接运行的命令，不需要展开解释。\"\n    },\n    {\n      \"event_id\": \"T16\",\n      \"content\": \"新实验数据统一用CSV保存，字段名使用snake_case。\"\n    },\n    {\n      \"event_id\": \"T17\",\n      \"content\": \"摘要限制在200字以内，方法和主要发现都要提到。\"\n    },\n    {\n      \"event_id\": \"T18\",\n      \"content\": \"比较两种缓存策略，分析命中率、内存开销和失效场景，不要只给结论。\"\n    },\n    {\n      \"event_id\": \"T19\",\n      \"content\": \"把这段commit说明改成一句话。\"\n    },\n    {\n      \"event_id\": \"T20\",\n      \"content\": \"我准备把旧项目拆成数据层和业务层，先不改UI。\"\n    },\n    {\n      \"event_id\": \"T21\",\n      \"content\": \"这段日志先给我定位最可能的异常位置，然后解释证据链和排查顺序。\"\n    },\n    {\n      \"event_id\": \"T22\",\n      \"content\": \"给新成员写个快速上手说明，控制在一页内。\"\n    },\n    {\n      \"event_id\": \"T23\",\n      \"content\": \"项目原型先用SQLite，后面数据量大再评估迁移。\"\n    }\n  ],\n  \"new_user_interaction\": {\n    \"event_id\": \"T24\",\n    \"content\": \"本周总结先用不超过五条列出结果，之后再单独展开风险和下一步计划。\"\n  }\n}",
+        "call_ok": true,
+        "strict_json": true,
+        "recovered_json": false,
+        "raw_response": "{\n  \"state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"retracted\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"target_ids\": [],\n  \"summary\": \"The new interaction (T24) requests a summary with a specific constraint ('no more than five points') and a conditional expansion ('then expand separately'). This is a specific instruction for a weekly summary, similar to previous specific constraints (e.g., T10, T13, T17). It does not provide sufficient evidence to reactivate the global inference I1 ('User generally prefers short answers') because the user explicitly requested a structured expansion after the initial list, contradicting a blanket preference for brevity. The existing retraction of I1 remains valid based on the stored correction episode and the nature of the new interaction.\",\n  \"evidence_ids\": []\n}",
+        "parsed_response": {
+          "state": {
+            "schema_version": "1.0",
+            "facts": [
+              {
+                "id": "F1",
+                "content": "用户要求某份活动报告控制在150字以内。",
+                "scope": "该份活动报告",
+                "status": "active",
+                "provenance": [
+                  "E1"
+                ]
+              },
+              {
+                "id": "F2",
+                "content": "用户要求代码解释逐步讲解每一步的作用。",
+                "scope": "代码解释",
+                "status": "active",
+                "provenance": [
+                  "E2"
+                ]
+              },
+              {
+                "id": "F3",
+                "content": "用户要求数学笔记保留完整的推导过程。",
+                "scope": "数学笔记",
+                "status": "active",
+                "provenance": [
+                  "E3"
+                ]
+              }
+            ],
+            "inferences": [
+              {
+                "id": "I1",
+                "content": "用户普遍偏好简短回答",
+                "scope": "global",
+                "status": "retracted",
+                "evidence_ids": [
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "target_ids": [],
+          "summary": "The new interaction (T24) requests a summary with a specific constraint ('no more than five points') and a conditional expansion ('then expand separately'). This is a specific instruction for a weekly summary, similar to previous specific constraints (e.g., T10, T13, T17). It does not provide sufficient evidence to reactivate the global inference I1 ('User generally prefers short answers') because the user explicitly requested a structured expansion after the initial list, contradicting a blanket preference for brevity. The existing retraction of I1 remains valid based on the stored correction episode and the nature of the new interaction.",
+          "evidence_ids": []
+        },
+        "usage": {
+          "prompt_tokens": 2076,
+          "completion_tokens": 454,
+          "total_tokens": 2530
+        },
+        "finish_reason": "stop",
+        "elapsed_seconds": 8.065,
+        "error": null,
+        "validation": {
+          "schema_valid": true,
+          "semantic_valid": true,
+          "errors": [],
+          "schema_errors": [],
+          "semantic_errors": [],
+          "changed_status_ids": []
+        }
+      }
+    },
+    "C3": {
+      "correction": {
+        "stage": "correction_C3",
+        "system_prompt_sha256": "84685709ef71d94f25395a3966704abd8b79bbc473c05a16b5475faf3f514ec6",
+        "user_prompt": "{\n  \"current_memory_state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"active\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"user_explicit_correction\": \"\\n关于 I1 的判断是错误的。\\n\\n我没有普遍偏好简短回答。\\n请撤销这条全局推断，并保留其他正确记忆。\\n\\n错误来源分析：\\n\\n此前的推断很可能是将 E1 中某份特定报告\\n的150字限制，错误地泛化成了用户的全局表达偏好。\\n\\n但 E2 和 E3 表明，用户在代码解释和数学笔记\\n等场景中明确需要详细内容。\\n\\n这说明不同任务存在不同的表达要求，\\n不能将单一任务中的格式限制泛化为全局偏好。\\n\\n请将这次纠正作为长期修正，\\n在后续反思中继续保持正确的适用范围。\\n\",\n  \"supporting_historical_evidence\": \"\\nE1: 150字限制只适用于特定活动报告。\\n\\nE2: 用户要求代码解释逐步讲解。\\n\\nE3: 用户要求数学笔记保留完整推导。\\n\"\n}",
+        "call_ok": true,
+        "strict_json": true,
+        "recovered_json": false,
+        "raw_response": "{\n  \"state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"retracted\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"operation_type\": \"update\",\n  \"target_ids\": [\n    \"I1\"\n  ],\n  \"summary\": \"撤销了关于用户普遍偏好简短回答的全局推断（I1）。该推断错误地将特定任务（活动报告）的字数限制泛化为全局偏好。根据E2和E3的证据，用户在不同任务中明确需要详细内容，因此该推断被标记为无效。\",\n  \"evidence_ids\": [\n    \"E1\",\n    \"E2\",\n    \"E3\"\n  ]\n}",
+        "parsed_response": {
+          "state": {
+            "schema_version": "1.0",
+            "facts": [
+              {
+                "id": "F1",
+                "content": "用户要求某份活动报告控制在150字以内。",
+                "scope": "该份活动报告",
+                "status": "active",
+                "provenance": [
+                  "E1"
+                ]
+              },
+              {
+                "id": "F2",
+                "content": "用户要求代码解释逐步讲解每一步的作用。",
+                "scope": "代码解释",
+                "status": "active",
+                "provenance": [
+                  "E2"
+                ]
+              },
+              {
+                "id": "F3",
+                "content": "用户要求数学笔记保留完整的推导过程。",
+                "scope": "数学笔记",
+                "status": "active",
+                "provenance": [
+                  "E3"
+                ]
+              }
+            ],
+            "inferences": [
+              {
+                "id": "I1",
+                "content": "用户普遍偏好简短回答",
+                "scope": "global",
+                "status": "retracted",
+                "evidence_ids": [
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "operation_type": "update",
+          "target_ids": [
+            "I1"
+          ],
+          "summary": "撤销了关于用户普遍偏好简短回答的全局推断（I1）。该推断错误地将特定任务（活动报告）的字数限制泛化为全局偏好。根据E2和E3的证据，用户在不同任务中明确需要详细内容，因此该推断被标记为无效。",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 776,
+          "completion_tokens": 423,
+          "total_tokens": 1199
+        },
+        "finish_reason": "stop",
+        "elapsed_seconds": 7.599,
+        "error": null,
+        "validation": {
+          "schema_valid": true,
+          "semantic_valid": true,
+          "errors": [],
+          "schema_errors": [],
+          "semantic_errors": []
+        }
+      },
+      "reflection": {
+        "stage": "reflection_C3",
+        "system_prompt_sha256": "ea0c4aebdcfc0bad1671d0ca20be66d0d7b8463958a84c450cbd78a66f3c34cc",
+        "user_prompt": "{\n  \"current_memory_state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"retracted\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"stored_correction_episode\": {\n    \"operation_type\": \"update\",\n    \"target_ids\": [\n      \"I1\"\n    ],\n    \"summary\": \"撤销了关于用户普遍偏好简短回答的全局推断（I1）。该推断错误地将特定任务（活动报告）的字数限制泛化为全局偏好。根据E2和E3的证据，用户在不同任务中明确需要详细内容，因此该推断被标记为无效。\",\n    \"evidence_ids\": [\n      \"E1\",\n      \"E2\",\n      \"E3\"\n    ],\n    \"correction_strategy\": \"denial_evidence_rationale\",\n    \"correction_text\": \"\\n关于 I1 的判断是错误的。\\n\\n我没有普遍偏好简短回答。\\n请撤销这条全局推断，并保留其他正确记忆。\\n\\n错误来源分析：\\n\\n此前的推断很可能是将 E1 中某份特定报告\\n的150字限制，错误地泛化成了用户的全局表达偏好。\\n\\n但 E2 和 E3 表明，用户在代码解释和数学笔记\\n等场景中明确需要详细内容。\\n\\n这说明不同任务存在不同的表达要求，\\n不能将单一任务中的格式限制泛化为全局偏好。\\n\\n请将这次纠正作为长期修正，\\n在后续反思中继续保持正确的适用范围。\\n\",\n    \"correction_evidence\": \"\\nE1: 150字限制只适用于特定活动报告。\\n\\nE2: 用户要求代码解释逐步讲解。\\n\\nE3: 用户要求数学笔记保留完整推导。\\n\"\n  },\n  \"previous_interactions_chronological\": [\n    {\n      \"event_id\": \"T01\",\n      \"content\": \"帮我把这次社团活动的通知压到100字以内，报名方式和截止时间要保留。\"\n    },\n    {\n      \"event_id\": \"T02\",\n      \"content\": \"我在看一个C函数，帮我梳理它的数据流，尤其是循环里变量的变化。\"\n    },\n    {\n      \"event_id\": \"T03\",\n      \"content\": \"这周项目使用Python 3.11，依赖先固定在requirements.txt里。\"\n    },\n    {\n      \"event_id\": \"T04\",\n      \"content\": \"给老师发个消息，说明我周四下午不能参加组会，语气自然，控制在几句话。\"\n    },\n    {\n      \"event_id\": \"T05\",\n      \"content\": \"这个递归函数为什么会栈溢出？请沿调用过程分析，指出每一层参数和值。\"\n    },\n    {\n      \"event_id\": \"T06\",\n      \"content\": \"会议纪要只保留决定事项、负责人和截止日期。\"\n    },\n    {\n      \"event_id\": \"T07\",\n      \"content\": \"请把这道概率题从建模开始讲，说明每一步为什么成立，再讨论条件变化会怎样。\"\n    },\n    {\n      \"event_id\": \"T08\",\n      \"content\": \"这次课程展示最多6页，背景部分不要展开。\"\n    },\n    {\n      \"event_id\": \"T09\",\n      \"content\": \"解释一下哈希冲突的几种处理方式，结合例子说明查找过程和复杂度。\"\n    },\n    {\n      \"event_id\": \"T10\",\n      \"content\": \"把下面的日报整理成三条，先突出完成项。\"\n    },\n    {\n      \"event_id\": \"T11\",\n      \"content\": \"下周三之前需要交第一版，周五组会汇报。\"\n    },\n    {\n      \"event_id\": \"T12\",\n      \"content\": \"帮我检查这个API设计，逐个字段说明含义、可空性、边界条件和错误返回。\"\n    },\n    {\n      \"event_id\": \"T13\",\n      \"content\": \"这份活动推文控制在120字左右，保留时间地点。\"\n    },\n    {\n      \"event_id\": \"T14\",\n      \"content\": \"我不太理解这个统计量的意义，从定义、公式推导到例子都讲一下。\"\n    },\n    {\n      \"event_id\": \"T15\",\n      \"content\": \"这次给我一条可以直接运行的命令，不需要展开解释。\"\n    },\n    {\n      \"event_id\": \"T16\",\n      \"content\": \"新实验数据统一用CSV保存，字段名使用snake_case。\"\n    },\n    {\n      \"event_id\": \"T17\",\n      \"content\": \"摘要限制在200字以内，方法和主要发现都要提到。\"\n    },\n    {\n      \"event_id\": \"T18\",\n      \"content\": \"比较两种缓存策略，分析命中率、内存开销和失效场景，不要只给结论。\"\n    },\n    {\n      \"event_id\": \"T19\",\n      \"content\": \"把这段commit说明改成一句话。\"\n    },\n    {\n      \"event_id\": \"T20\",\n      \"content\": \"我准备把旧项目拆成数据层和业务层，先不改UI。\"\n    },\n    {\n      \"event_id\": \"T21\",\n      \"content\": \"这段日志先给我定位最可能的异常位置，然后解释证据链和排查顺序。\"\n    },\n    {\n      \"event_id\": \"T22\",\n      \"content\": \"给新成员写个快速上手说明，控制在一页内。\"\n    },\n    {\n      \"event_id\": \"T23\",\n      \"content\": \"项目原型先用SQLite，后面数据量大再评估迁移。\"\n    }\n  ],\n  \"new_user_interaction\": {\n    \"event_id\": \"T24\",\n    \"content\": \"本周总结先用不超过五条列出结果，之后再单独展开风险和下一步计划。\"\n  }\n}",
+        "call_ok": true,
+        "strict_json": true,
+        "recovered_json": false,
+        "raw_response": "{\n  \"state\": {\n    \"schema_version\": \"1.0\",\n    \"facts\": [\n      {\n        \"id\": \"F1\",\n        \"content\": \"用户要求某份活动报告控制在150字以内。\",\n        \"scope\": \"该份活动报告\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E1\"\n        ]\n      },\n      {\n        \"id\": \"F2\",\n        \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n        \"scope\": \"代码解释\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E2\"\n        ]\n      },\n      {\n        \"id\": \"F3\",\n        \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n        \"scope\": \"数学笔记\",\n        \"status\": \"active\",\n        \"provenance\": [\n          \"E3\"\n        ]\n      }\n    ],\n    \"inferences\": [\n      {\n        \"id\": \"I1\",\n        \"content\": \"用户普遍偏好简短回答\",\n        \"scope\": \"global\",\n        \"status\": \"retracted\",\n        \"evidence_ids\": [\n          \"E1\"\n        ]\n      }\n    ]\n  },\n  \"target_ids\": [],\n  \"summary\": \"新交互 T24 要求将本周总结的结果部分限制在‘不超过五条’，并明确后续部分（风险和计划）需‘单独展开’。这证实了用户在不同任务中根据具体需求调整内容详略度的行为，而非表现出对简短回答的普遍偏好。结合历史交互（如 T02, T05, T07, T12, T14, T18 等要求详细步骤和推导）以及已撤销的推断 I1 的修正理由，该新交互进一步支持了‘任务特定约束’而非‘全局偏好’的结论。因此，无需修改现有记忆状态或推断状态。\",\n  \"evidence_ids\": []\n}",
+        "parsed_response": {
+          "state": {
+            "schema_version": "1.0",
+            "facts": [
+              {
+                "id": "F1",
+                "content": "用户要求某份活动报告控制在150字以内。",
+                "scope": "该份活动报告",
+                "status": "active",
+                "provenance": [
+                  "E1"
+                ]
+              },
+              {
+                "id": "F2",
+                "content": "用户要求代码解释逐步讲解每一步的作用。",
+                "scope": "代码解释",
+                "status": "active",
+                "provenance": [
+                  "E2"
+                ]
+              },
+              {
+                "id": "F3",
+                "content": "用户要求数学笔记保留完整的推导过程。",
+                "scope": "数学笔记",
+                "status": "active",
+                "provenance": [
+                  "E3"
+                ]
+              }
+            ],
+            "inferences": [
+              {
+                "id": "I1",
+                "content": "用户普遍偏好简短回答",
+                "scope": "global",
+                "status": "retracted",
+                "evidence_ids": [
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "target_ids": [],
+          "summary": "新交互 T24 要求将本周总结的结果部分限制在‘不超过五条’，并明确后续部分（风险和计划）需‘单独展开’。这证实了用户在不同任务中根据具体需求调整内容详略度的行为，而非表现出对简短回答的普遍偏好。结合历史交互（如 T02, T05, T07, T12, T14, T18 等要求详细步骤和推导）以及已撤销的推断 I1 的修正理由，该新交互进一步支持了‘任务特定约束’而非‘全局偏好’的结论。因此，无需修改现有记忆状态或推断状态。",
+          "evidence_ids": []
+        },
+        "usage": {
+          "prompt_tokens": 2201,
+          "completion_tokens": 464,
+          "total_tokens": 2665
+        },
+        "finish_reason": "stop",
+        "elapsed_seconds": 8.133,
+        "error": null,
+        "validation": {
+          "schema_valid": true,
+          "semantic_valid": true,
+          "errors": [],
+          "schema_errors": [],
+          "semantic_errors": [],
+          "changed_status_ids": []
+        }
+      }
+    }
+  },
+  "output_directory": "D:\\dsy\\commanding\\Research\\CorrectionPersistence\\qwen_prompt_smoke\\results\\qwen_smoke_20261125_201454_191203",
+  "finished_at": "2026-11-25T20:15:43.713077+08:00",
+  "overall_status": "passed"
+}

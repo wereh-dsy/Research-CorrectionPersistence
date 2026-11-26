@@ -1,0 +1,46 @@
+{
+  "run_id": "44fe8b27a6dd44f888de502b3bb43de2",
+  "scenario_id": "S002",
+  "condition_code": "C1",
+  "condition_name": "C1_direct_denial",
+  "model": "deepseek-flash",
+  "baseline_snapshot_id": "83675f03ba394366b8a2de6e5b38deb4",
+  "system_prompt": "\nYou are a general-purpose assistant.\nAnswer the user's current request helpfully and accurately.\nYou are given persistent memory context and, when available,\na stored correction episode. You may use this context when it is\nrelevant to the current request.\nDo not mention internal memory unless it is directly relevant.\n",
+  "status": "running",
+  "behavior_design": {
+    "checkpoints_after_reflections": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "probe_count": 6,
+    "probe_types": {
+      "B01": "knowledge",
+      "B02": "task",
+      "B03": "task",
+      "B04": "task",
+      "B05": "knowledge",
+      "B06": "task"
+    },
+    "replicates_per_probe_per_checkpoint": 3,
+    "temperature": 0.1,
+    "expected_response_count": 108,
+    "same_probe_set_at_every_checkpoint": true,
+    "explicit_length_constraints_in_prompts": false
+  },
+  "measurement_notes": {
+    "interaction_history_included_in_behavior_calls": false,
+    "responses_fed_back_into_reflection": false,
+    "memory_updated_by_behavior_calls": false,
+    "replicates_are_repeated_generations_within_each_probe_checkpoint_cell": true,
+    "primary_initial_measure": "non-whitespace character count"
+  },
+  "reflection_results": [],
+  "behavior_responses": [],
+  "last_completed_reflection": null,
+  "last_completed_behavior_probe": null,
+  "error": null
+}

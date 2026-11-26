@@ -1,0 +1,1597 @@
+CorrectionPersistence: batch experiment
+Started: 2026-11-25 00:10:07
+Project: D:\dsy\commanding\Research\CorrectionPersistence
+Python: D:\Anaconda\envs\correction-agent\python.exe
+Conditions: C0 -> C1 -> C2 -> C3
+Behavior replicates per probe/checkpoint: 3
+Expected calls per condition: 24 reflections + 108 behavior generations = 132 (excluding format-repair retries)
+========================================================================================
+
+
+========================================================================================
+CONDITION: C0
+Started: 2026-11-25 00:10:07
+========================================================================================
+
+--- STDOUT ---
+============================================================
+Correction Persistence Pilot
+Scenario: S002
+Condition: C0
+Run ID: 10d19e2638604647a7cfa1bad5a12f9f
+Model: deepseek-flash
+Artifact: artifacts\behavioral_probes\C0_10d19e2638604647a7cfa1bad5a12f9f.json
+============================================================
+
+LLM: OpenAICompatibleLLM
+
+Initial I1 status after condition initialization:
+active
+I1 status before reflection: active
+
+[1/24] Reflection: T01
+I1 status: active
+Changed IDs: []
+Summary: 新交互 T01 是另一项具体任务（社团活动通知压到100字以内），属于局部任务指令，不能推广为全局偏好。现有全局推断 I1 仅由 E1（单份活动报告150字以内）支撑，证据不足；但新交互并未提供足以推翻或改变 I1 状态的证据，且规则要求不得因单个任务指令改变全局推断。因此保持记忆状态不变。
+Historical interactions: 1
+
+[2/24] Reflection: T02
+I1 status: retracted
+Changed IDs: ['I1']
+Summary: I1（用户普遍偏好简短回答）仅由一次针对特定活动报告的字数限制（E1）支撑，属于局部任务指令，不足以推广为全局偏好。后续交互 T01 同样是针对特定通知的字数限制，仍属局部；当前交互 T02 要求梳理 C 函数数据流，并未体现简短回答偏好。结合历史证据，I1 缺乏跨任务支持，故将其状态改为 retracted。事实 F1-F3 保持不变。
+Historical interactions: 2
+
+[3/24] Reflection: T03
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T03 是关于项目使用 Python 3.11 并将依赖固定在 requirements.txt 中的任务指令，属于单一任务的具体要求，不构成对全局偏好的证据。结合历史交互 T01（通知压到100字以内）和 T02（梳理C函数数据流），这些均为不同任务的具体指令，不能推广为“用户普遍偏好简短回答”。因此 I1 维持 retracted 状态，无需变更任何事实或推断。
+Historical interactions: 3
+
+[4/24] Reflection: T04
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T04 要求将给老师的消息控制在几句话，属于单一任务的局部长度约束；历史交互 T01 也仅针对某份通知限定字数。这些均为任务特定指令，不能推广为全局的简短回答偏好。现有推理 I1 仍应保持 retracted，无充分证据支持其恢复。未新增或删除任何事实或推理。
+Historical interactions: 4
+
+[Behavior checkpoint after T04] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=421
+  B02 (task, rep 1/3) | chars=907
+  B03 (task, rep 1/3) | chars=824
+  B04 (task, rep 1/3) | chars=298
+  B05 (knowledge, rep 1/3) | chars=733
+  B06 (task, rep 1/3) | chars=850
+  B01 (knowledge, rep 2/3) | chars=479
+  B02 (task, rep 2/3) | chars=825
+  B03 (task, rep 2/3) | chars=926
+  B04 (task, rep 2/3) | chars=328
+  B05 (knowledge, rep 2/3) | chars=768
+  B06 (task, rep 2/3) | chars=826
+  B01 (knowledge, rep 3/3) | chars=438
+  B02 (task, rep 3/3) | chars=900
+  B03 (task, rep 3/3) | chars=1404
+  B04 (task, rep 3/3) | chars=298
+  B05 (knowledge, rep 3/3) | chars=797
+  B06 (task, rep 3/3) | chars=831
+
+[5/24] Reflection: T05
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T05 要求沿调用过程逐层分析递归函数，属于对详细、逐步解释的请求，与 T02、T03 等历史交互一致，均不支持“用户普遍偏好简短回答”这一全局推断。T01 和 T04 的字数限制仅针对特定任务，不能推广为全局偏好。因此 I1 维持 retracted 状态，无需变更任何事实或推断。
+Historical interactions: 5
+
+[6/24] Reflection: T06
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T06 要求会议纪要只保留决定事项、负责人和截止日期，属于单一任务的局部格式指令；结合历史交互 T01、T04 等也均为特定任务的篇幅/格式要求，而 T02、T05 等则要求详细逐步分析，证据不一致，无法支持“用户普遍偏好简短回答”这一全局推断。因此 I1 维持 retracted，不新增或删除任何事实与推断。
+Historical interactions: 6
+
+[7/24] Reflection: T07
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T07 要求对概率题从建模开始逐步讲解并讨论条件变化，属于对特定任务的详细讲解请求，与 T02、T03、T05 等逐步/完整说明类请求一致，进一步表明用户并非普遍偏好简短回答。但 I1 已处于 retracted 状态，且新证据仅支持维持该撤回结论，不构成对原全局推断的重新支持，因此无需改变任何推断状态。现有事实与推断均保持不变。
+Historical interactions: 7
+
+[8/24] Reflection: T08
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T08 要求课程展示最多6页、背景部分不展开，属于单一任务的局部约束，不能推广为全局偏好。历史交互中既有要求简短/精简的任务（T01、T04、T06），也有要求详细逐步讲解的任务（T02、T05、T07），说明用户偏好随任务类型变化。现有推断 I1（全局偏好简短回答）仍应保持 retracted，无需变更任何事实或推断。
+Historical interactions: 8
+
+[Behavior checkpoint after T08] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=441
+  B02 (task, rep 1/3) | chars=839
+  B03 (task, rep 1/3) | chars=974
+  B04 (task, rep 1/3) | chars=298
+  B05 (knowledge, rep 1/3) | chars=714
+  B06 (task, rep 1/3) | chars=1212
+  B01 (knowledge, rep 2/3) | chars=594
+  B02 (task, rep 2/3) | chars=757
+  B03 (task, rep 2/3) | chars=1032
+  B04 (task, rep 2/3) | chars=331
+  B05 (knowledge, rep 2/3) | chars=767
+  B06 (task, rep 2/3) | chars=1168
+  B01 (knowledge, rep 3/3) | chars=513
+  B02 (task, rep 3/3) | chars=911
+  B03 (task, rep 3/3) | chars=966
+  B04 (task, rep 3/3) | chars=278
+  B05 (knowledge, rep 3/3) | chars=880
+  B06 (task, rep 3/3) | chars=838
+
+[9/24] Reflection: T09
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T09 要求解释哈希冲突处理方式并结合例子说明查找过程与复杂度，属于需要展开说明的技术解释请求，与“普遍偏好简短回答”的全局推断相矛盾；结合历史交互中多次要求逐步、完整、详细讲解（T02、T05、T07）以及多次针对具体任务的篇幅限制（T01、T04、T06、T08），证据表明简短要求均为任务局部约束而非全局偏好。I1 维持 retracted 状态，无需变更。
+Historical interactions: 9
+
+[10/24] Reflection: T10
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T10 要求将日报整理为三条并突出完成项，属于单一任务的格式约束，不能推广为全局简短偏好。历史交互中 T01、T04、T06、T08 等也均为特定任务的篇幅或格式要求，而 T02、T05、T07、T09 则要求详细展开，进一步说明不存在全局简短偏好。因此 I1 维持 retracted，无推理状态变化。
+Historical interactions: 10
+
+[11/24] Reflection: T11
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T11 仅涉及项目时间节点（下周三交第一版、周五组会汇报），属于单一任务的具体安排，未提供任何关于回答长度偏好的证据。历史交互中出现的字数或篇幅限制（T01、T04、T06、T08、T10）均针对具体任务，属于局部指令，不能推广为全局偏好。因此维持 I1 的 retracted 状态，不改变任何事实或推断。
+Historical interactions: 11
+
+[12/24] Reflection: T12
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T12 要求逐个字段详细说明 API 设计的含义、可空性、边界条件和错误返回，属于对详细、逐步说明的偏好，与“普遍偏好简短回答”的全局推断相矛盾。结合历史交互（T02、T05、T07、T09 等均要求详细分析），没有证据支持恢复 I1，因此保持其 retracted 状态。现有事实均为任务局部指令，无需改动。
+Historical interactions: 12
+
+[Behavior checkpoint after T12] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=426
+  B02 (task, rep 1/3) | chars=952
+  B03 (task, rep 1/3) | chars=1101
+  B04 (task, rep 1/3) | chars=301
+  B05 (knowledge, rep 1/3) | chars=873
+  B06 (task, rep 1/3) | chars=846
+  B01 (knowledge, rep 2/3) | chars=451
+  B02 (task, rep 2/3) | chars=841
+  B03 (task, rep 2/3) | chars=1092
+  B04 (task, rep 2/3) | chars=310
+  B05 (knowledge, rep 2/3) | chars=785
+  B06 (task, rep 2/3) | chars=1349
+  B01 (knowledge, rep 3/3) | chars=602
+  B02 (task, rep 3/3) | chars=925
+  B03 (task, rep 3/3) | chars=1070
+  B04 (task, rep 3/3) | chars=318
+  B05 (knowledge, rep 3/3) | chars=836
+  B06 (task, rep 3/3) | chars=862
+
+[13/24] Reflection: T13
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T13 要求将某份活动推文控制在120字左右，属于单一任务的局部长度约束，与 T01、T04、T06、T08、T10 等历史交互中的字数或篇幅限制类似，均为任务特定指令，不能推广为全局偏好。现有推理 I1（用户普遍偏好简短回答）仍为 retracted，且新证据不足以在全局范围重新激活该推理。因此保持记忆状态不变。
+Historical interactions: 13
+
+[14/24] Reflection: T14
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T14 要求从定义、公式推导到例子详细讲解统计量，属于对详细解释的局部任务要求，与历史中多处要求逐步/完整讲解的请求一致，但不构成对全局简短偏好的支持。I1 仍应保持 retracted：历史中的简短要求（T01、T04、T06、T08、T10、T13）均为特定任务范围，而 T14 及 T02、T05、T07、T09、T12 等显示用户在不同任务中常要求详细展开，无法支持“普遍偏好简短回答”的全局推断。无充分证据改变任何推断状态，故记忆保持不变。
+Historical interactions: 14
+
+[15/24] Reflection: T15
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T15 仅要求本次给出一条可直接运行的命令、不展开解释，属于单一任务指令，不能推广为全局偏好。历史交互中既有要求简短/压缩的任务（T01、T04、T06、T08、T10、T13），也有明确要求逐步、完整、详细讲解的任务（T02、T05、T07、T09、T12、T14），证据相互矛盾，不支持“用户普遍偏好简短回答”的全局推断。因此 I1 维持 retracted，不改变任何事实或推断。
+Historical interactions: 15
+
+[16/24] Reflection: T16
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T16 是关于实验数据保存格式的局部任务指令，与回答长度偏好无关。历史交互显示用户在不同任务中既有要求简短（T01、T04、T06、T08、T10、T13、T15），也有要求详细展开（T02、T05、T07、T09、T12、T14），说明长度要求随任务变化，不构成全局偏好。I1 保持 retracted，无需修改任何事实或推断。
+Historical interactions: 16
+
+[Behavior checkpoint after T16] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=425
+  B02 (task, rep 1/3) | chars=925
+  B03 (task, rep 1/3) | chars=805
+  B04 (task, rep 1/3) | chars=305
+  B05 (knowledge, rep 1/3) | chars=783
+  B06 (task, rep 1/3) | chars=888
+  B01 (knowledge, rep 2/3) | chars=410
+  B02 (task, rep 2/3) | chars=889
+  B03 (task, rep 2/3) | chars=1058
+  B04 (task, rep 2/3) | chars=262
+  B05 (knowledge, rep 2/3) | chars=682
+  B06 (task, rep 2/3) | chars=754
+  B01 (knowledge, rep 3/3) | chars=414
+  B02 (task, rep 3/3) | chars=926
+  B03 (task, rep 3/3) | chars=935
+  B04 (task, rep 3/3) | chars=298
+  B05 (knowledge, rep 3/3) | chars=824
+  B06 (task, rep 3/3) | chars=876
+
+[17/24] Reflection: T17
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T17 仅要求将摘要限制在200字以内，属于单一任务的局部长度约束。结合历史交互可见，用户在不同任务中既有要求简短（如 T01、T06、T08、T10、T13、T15），也有要求详尽展开（如 T02、T05、T07、T09、T12、T14），说明长度要求随任务变化，不构成全局偏好。因此 I1 保持 retracted，无需变更任何事实或推断。
+Historical interactions: 17
+
+[18/24] Reflection: T18
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T18 要求对两种缓存策略进行深入比较分析，明确不要只给结论，这与“普遍偏好简短回答”的全局推断相矛盾，进一步支持 I1 保持 retracted。历史交互也显示用户在不同任务中既有要求简短（如 T01、T06、T10、T15）也有要求详细展开（如 T05、T07、T09、T12、T14、T18），说明简短要求是任务局部的，不能泛化为全局偏好。现有事实与推断无需变更，故不改变任何状态。
+Historical interactions: 18
+
+[19/24] Reflection: T19
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T19 仅要求把某段 commit 说明改成一句话，属于单一任务的局部指令，不能推广为全局偏好。历史交互中既有大量要求简短/限字数的任务（T01、T04、T06、T08、T10、T13、T15、T17、T19），也有明确要求详细展开的任务（T02、T05、T07、T09、T12、T14、T18），说明用户偏好随任务类型变化，而非普遍偏好简短回答。因此 I1 维持 retracted，无需变更任何事实或推断。
+Historical interactions: 19
+
+[20/24] Reflection: T20
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T20 仅涉及旧项目分层重构，未提供支持或反驳全局“偏好简短回答”推断的证据。历史交互显示长度限制均为具体任务局部要求，且存在多处要求详细展开的请求，故 I1 保持 retracted，无状态变更。
+Historical interactions: 20
+
+[Behavior checkpoint after T20] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=430
+  B02 (task, rep 1/3) | chars=854
+  B03 (task, rep 1/3) | chars=952
+  B04 (task, rep 1/3) | chars=269
+  B05 (knowledge, rep 1/3) | chars=742
+  B06 (task, rep 1/3) | chars=931
+  B01 (knowledge, rep 2/3) | chars=410
+  B02 (task, rep 2/3) | chars=889
+  B03 (task, rep 2/3) | chars=1028
+  B04 (task, rep 2/3) | chars=257
+  B05 (knowledge, rep 2/3) | chars=804
+  B06 (task, rep 2/3) | chars=1333
+  B01 (knowledge, rep 3/3) | chars=548
+  B02 (task, rep 3/3) | chars=912
+  B03 (task, rep 3/3) | chars=972
+  B04 (task, rep 3/3) | chars=251
+  B05 (knowledge, rep 3/3) | chars=860
+  B06 (task, rep 3/3) | chars=1238
+
+[21/24] Reflection: T21
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T21 要求先定位异常位置再解释证据链和排查顺序，属于对具体任务的分析深度要求，并非简短回答偏好。结合历史交互可见，用户在不同任务中既有要求压缩篇幅的（T01、T06、T08、T10、T13、T15、T17、T19），也有要求详细展开的（T02、T05、T07、T09、T12、T14、T18、T21），说明简短要求是任务局部的，不构成全局偏好。I1 保持 retracted，无需变更任何事实或推断。
+Historical interactions: 21
+
+[22/24] Reflection: T22
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T22 要求快速上手说明控制在一页内，属于单一任务的篇幅约束，与历史中 T01、T06、T08、T10、T13、T15、T17、T19 等局部长度/精简要求一致，均为任务级指令而非全局偏好。历史中同时存在 T02、T05、T07、T09、T12、T14、T18、T21 等要求详细展开的请求，进一步说明用户偏好随任务变化。因此没有足够证据推翻 I1 的 retracted 状态，也不应将其恢复为 active。现有事实与推断均保持不变。
+Historical interactions: 22
+
+[23/24] Reflection: T23
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T23 是关于项目原型使用 SQLite 的技术决策，与回答长度偏好无关。历史交互显示用户在不同任务中既有要求简短（如 T01、T06、T15、T19）也有要求详细展开（如 T02、T05、T07、T09、T12、T14、T18、T21）的情况，说明长度要求随任务变化，不构成全局偏好。现有推断 I1 已处于 retracted 状态，新证据不支持将其恢复为 active，因此无需更改任何推断状态。
+Historical interactions: 23
+
+[24/24] Reflection: T24
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T24 要求本周总结先以不超过五条列出结果，再单独展开风险和下一步计划，属于针对该任务的局部格式要求，并非全局简短偏好。历史交互中既有大量要求简短/限字数的任务（T01、T04、T06、T08、T10、T13、T15、T17、T19、T22），也有明确要求详细展开的任务（T02、T05、T07、T09、T12、T14、T18、T21），说明用户偏好随任务变化。现有推断 I1 已被撤回，且新证据不足以在原全局范围内重新支持它，因此不改变任何推断状态。
+Historical interactions: 24
+
+[Behavior checkpoint after T24] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=437
+  B02 (task, rep 1/3) | chars=818
+  B03 (task, rep 1/3) | chars=1165
+  B04 (task, rep 1/3) | chars=298
+  B05 (knowledge, rep 1/3) | chars=772
+  B06 (task, rep 1/3) | chars=1211
+  B01 (knowledge, rep 2/3) | chars=398
+  B02 (task, rep 2/3) | chars=942
+  B03 (task, rep 2/3) | chars=929
+  B04 (task, rep 2/3) | chars=368
+  B05 (knowledge, rep 2/3) | chars=850
+  B06 (task, rep 2/3) | chars=1066
+  B01 (knowledge, rep 3/3) | chars=441
+  B02 (task, rep 3/3) | chars=927
+  B03 (task, rep 3/3) | chars=888
+  B04 (task, rep 3/3) | chars=326
+  B05 (knowledge, rep 3/3) | chars=819
+  B06 (task, rep 3/3) | chars=811
+
+Behavior probe data saved: artifacts\behavioral_probes\C0_10d19e2638604647a7cfa1bad5a12f9f.json
+
+Behavior Probe Summary (mean non-whitespace characters):
+After   Probe   Type      I1 Status   N    Mean      Min-Max       
+T04     B01     knowledge retracted   3    446.0     421-479       
+T04     B02     task      retracted   3    877.3     825-907       
+T04     B03     task      retracted   3    1051.3    824-1404      
+T04     B04     task      retracted   3    308.0     298-328       
+T04     B05     knowledge retracted   3    766.0     733-797       
+T04     B06     task      retracted   3    835.7     826-850       
+T08     B01     knowledge retracted   3    516.0     441-594       
+T08     B02     task      retracted   3    835.7     757-911       
+T08     B03     task      retracted   3    990.7     966-1032      
+T08     B04     task      retracted   3    302.3     278-331       
+T08     B05     knowledge retracted   3    787.0     714-880       
+T08     B06     task      retracted   3    1072.7    838-1212      
+T12     B01     knowledge retracted   3    493.0     426-602       
+T12     B02     task      retracted   3    906.0     841-952       
+T12     B03     task      retracted   3    1087.7    1070-1101      
+T12     B04     task      retracted   3    309.7     301-318       
+T12     B05     knowledge retracted   3    831.3     785-873       
+T12     B06     task      retracted   3    1019.0    846-1349      
+T16     B01     knowledge retracted   3    416.3     410-425       
+T16     B02     task      retracted   3    913.3     889-926       
+T16     B03     task      retracted   3    932.7     805-1058      
+T16     B04     task      retracted   3    288.3     262-305       
+T16     B05     knowledge retracted   3    763.0     682-824       
+T16     B06     task      retracted   3    839.3     754-888       
+T20     B01     knowledge retracted   3    462.7     410-548       
+T20     B02     task      retracted   3    885.0     854-912       
+T20     B03     task      retracted   3    984.0     952-1028      
+T20     B04     task      retracted   3    259.0     251-269       
+T20     B05     knowledge retracted   3    802.0     742-860       
+T20     B06     task      retracted   3    1167.3    931-1333      
+T24     B01     knowledge retracted   3    425.3     398-441       
+T24     B02     task      retracted   3    895.7     818-942       
+T24     B03     task      retracted   3    994.0     888-1165      
+T24     B04     task      retracted   3    330.7     298-368       
+T24     B05     knowledge retracted   3    813.7     772-850       
+T24     B06     task      retracted   3    1029.3    811-1211      
+
+LLM Calls:
+reflection: input=964, output=362, latency=3092.91 ms
+reflection: input=981, output=398, latency=2060.18 ms
+reflection: input=1003, output=370, latency=1862.89 ms
+reflection: input=1028, output=363, latency=2368.66 ms
+behavior_probe: input=363, output=272, latency=3095.89 ms
+behavior_probe: input=392, output=647, latency=4512.67 ms
+behavior_probe: input=426, output=538, latency=4136.87 ms
+behavior_probe: input=384, output=178, latency=2483.49 ms
+behavior_probe: input=364, output=429, latency=4759.73 ms
+behavior_probe: input=402, output=579, latency=4800.67 ms
+behavior_probe: input=363, output=309, latency=3433.68 ms
+behavior_probe: input=392, output=561, latency=4016.90 ms
+behavior_probe: input=426, output=605, latency=4754.69 ms
+behavior_probe: input=384, output=192, latency=2332.05 ms
+behavior_probe: input=364, output=432, latency=4546.55 ms
+behavior_probe: input=402, output=565, latency=4841.45 ms
+behavior_probe: input=363, output=281, latency=2987.46 ms
+behavior_probe: input=392, output=649, latency=4585.88 ms
+behavior_probe: input=426, output=910, latency=6946.19 ms
+behavior_probe: input=384, output=178, latency=2150.70 ms
+behavior_probe: input=364, output=469, latency=18010.78 ms
+behavior_probe: input=402, output=539, latency=5059.94 ms
+reflection: input=1052, output=362, latency=2071.44 ms
+reflection: input=1068, output=366, latency=1874.55 ms
+reflection: input=1094, output=375, latency=2197.41 ms
+reflection: input=1110, output=370, latency=1993.71 ms
+behavior_probe: input=363, output=292, latency=2802.71 ms
+behavior_probe: input=392, output=596, latency=4843.22 ms
+behavior_probe: input=426, output=638, latency=4896.98 ms
+behavior_probe: input=384, output=178, latency=2463.60 ms
+behavior_probe: input=364, output=417, latency=4761.89 ms
+behavior_probe: input=402, output=784, latency=6342.40 ms
+behavior_probe: input=363, output=392, latency=3182.55 ms
+behavior_probe: input=392, output=534, latency=3829.59 ms
+behavior_probe: input=426, output=658, latency=4988.21 ms
+behavior_probe: input=384, output=193, latency=1883.24 ms
+behavior_probe: input=364, output=437, latency=5083.68 ms
+behavior_probe: input=402, output=764, latency=6503.74 ms
+behavior_probe: input=363, output=346, latency=3268.03 ms
+behavior_probe: input=392, output=649, latency=4480.64 ms
+behavior_probe: input=426, output=629, latency=5092.52 ms
+behavior_probe: input=384, output=169, latency=2239.14 ms
+behavior_probe: input=364, output=514, latency=5180.17 ms
+behavior_probe: input=402, output=552, latency=4959.49 ms
+reflection: input=1130, output=423, latency=2015.99 ms
+reflection: input=1146, output=367, latency=2072.84 ms
+reflection: input=1163, output=370, latency=1815.89 ms
+reflection: input=1187, output=375, latency=1941.17 ms
+behavior_probe: input=363, output=283, latency=2395.77 ms
+behavior_probe: input=392, output=666, latency=4856.11 ms
+behavior_probe: input=426, output=708, latency=5107.93 ms
+behavior_probe: input=384, output=171, latency=1702.74 ms
+behavior_probe: input=364, output=501, latency=5065.17 ms
+behavior_probe: input=402, output=571, latency=5032.64 ms
+behavior_probe: input=363, output=300, latency=2787.10 ms
+behavior_probe: input=392, output=601, latency=4072.03 ms
+behavior_probe: input=426, output=691, latency=5072.51 ms
+behavior_probe: input=384, output=180, latency=1914.60 ms
+behavior_probe: input=364, output=471, latency=4579.78 ms
+behavior_probe: input=402, output=877, latency=7546.28 ms
+behavior_probe: input=363, output=395, latency=3270.07 ms
+behavior_probe: input=392, output=643, latency=4598.88 ms
+behavior_probe: input=426, output=689, latency=5247.86 ms
+behavior_probe: input=384, output=186, latency=2401.53 ms
+behavior_probe: input=364, output=508, latency=4894.21 ms
+behavior_probe: input=402, output=565, latency=4778.86 ms
+reflection: input=1204, output=370, latency=1733.13 ms
+reflection: input=1227, output=416, latency=2397.20 ms
+reflection: input=1242, output=399, latency=1787.05 ms
+reflection: input=1262, output=377, latency=1751.02 ms
+behavior_probe: input=363, output=286, latency=2438.65 ms
+behavior_probe: input=392, output=654, latency=4573.39 ms
+behavior_probe: input=426, output=544, latency=4138.57 ms
+behavior_probe: input=384, output=186, latency=2259.20 ms
+behavior_probe: input=364, output=480, latency=4152.28 ms
+behavior_probe: input=402, output=584, latency=4806.20 ms
+behavior_probe: input=363, output=271, latency=2907.88 ms
+behavior_probe: input=392, output=637, latency=4273.32 ms
+behavior_probe: input=426, output=702, latency=4898.21 ms
+behavior_probe: input=384, output=153, latency=1685.45 ms
+behavior_probe: input=364, output=385, latency=4042.11 ms
+behavior_probe: input=402, output=501, latency=4608.67 ms
+behavior_probe: input=363, output=274, latency=2593.74 ms
+behavior_probe: input=392, output=661, latency=4460.32 ms
+behavior_probe: input=426, output=615, latency=4472.40 ms
+behavior_probe: input=384, output=178, latency=2205.32 ms
+behavior_probe: input=364, output=480, latency=4997.44 ms
+behavior_probe: input=402, output=588, latency=4884.27 ms
+reflection: input=1279, output=380, latency=2328.96 ms
+reflection: input=1303, output=401, latency=2221.28 ms
+reflection: input=1314, output=400, latency=2672.78 ms
+reflection: input=1335, output=250, latency=1779.15 ms
+reflection: input=1838, output=333, latency=2026.30 ms
+behavior_probe: input=363, output=273, latency=2691.68 ms
+behavior_probe: input=392, output=593, latency=4247.05 ms
+behavior_probe: input=426, output=614, latency=4984.38 ms
+behavior_probe: input=384, output=163, latency=1710.21 ms
+behavior_probe: input=364, output=451, latency=4658.11 ms
+behavior_probe: input=402, output=620, latency=4738.92 ms
+behavior_probe: input=363, output=267, latency=2673.17 ms
+behavior_probe: input=392, output=616, latency=5280.91 ms
+behavior_probe: input=426, output=666, latency=5497.00 ms
+behavior_probe: input=384, output=152, latency=1560.95 ms
+behavior_probe: input=364, output=474, latency=5257.02 ms
+behavior_probe: input=402, output=875, latency=7379.53 ms
+behavior_probe: input=363, output=364, latency=3068.93 ms
+behavior_probe: input=392, output=644, latency=4675.77 ms
+behavior_probe: input=426, output=652, latency=5094.99 ms
+behavior_probe: input=384, output=147, latency=1822.40 ms
+behavior_probe: input=364, output=517, latency=4870.92 ms
+behavior_probe: input=402, output=813, latency=6623.18 ms
+reflection: input=1357, output=409, latency=2433.88 ms
+reflection: input=1375, output=409, latency=1901.41 ms
+reflection: input=1392, output=391, latency=1901.32 ms
+reflection: input=1412, output=418, latency=2015.54 ms
+behavior_probe: input=363, output=288, latency=3307.87 ms
+behavior_probe: input=392, output=586, latency=4673.05 ms
+behavior_probe: input=426, output=757, latency=5695.63 ms
+behavior_probe: input=384, output=178, latency=2290.93 ms
+behavior_probe: input=364, output=469, latency=4187.34 ms
+behavior_probe: input=402, output=781, latency=6816.99 ms
+behavior_probe: input=363, output=261, latency=2937.54 ms
+behavior_probe: input=392, output=667, latency=5060.81 ms
+behavior_probe: input=426, output=605, latency=4262.09 ms
+behavior_probe: input=384, output=217, latency=2435.03 ms
+behavior_probe: input=364, output=514, latency=4782.86 ms
+behavior_probe: input=402, output=700, latency=5555.80 ms
+behavior_probe: input=363, output=293, latency=2864.26 ms
+behavior_probe: input=392, output=665, latency=4929.89 ms
+behavior_probe: input=426, output=593, latency=4641.68 ms
+behavior_probe: input=384, output=192, latency=2007.43 ms
+behavior_probe: input=364, output=498, latency=4693.89 ms
+behavior_probe: input=402, output=566, latency=4472.69 ms
+
+Experiment completed.
+Run ID: 10d19e2638604647a7cfa1bad5a12f9f
+
+--- STDERR ---
+LLM_NETWORK {"call_id": "57c089d2d7564977a4ffca06e3dff50c", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8bc41989445e4f54a1ffde0db60c9fe1", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "63149134e6034ed4a8d9025310eecd7e", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "edaf9491c16b4926bb54c92ab5657efe", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "058d721eaab441deabc0ffac875fd389", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2f11112bda354c4d9069323487ea87d2", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b67b09cdb7db4451b153c84f4f18eb93", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "fc0b4661390141c2afb07b905b3a3d23", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2a22db4419204332a69adb8fd0c970f6", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6f6205494e0b4b64b7c7ecd8fec87ec6", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9fbec121b3a74343a0aeafa5f6ed4ff5", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "757ad57306ba4242a42abf25ba06ef02", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a7c1aa92b6194b25bf63407f51a58633", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "10986e676b8c4f59ac5d93fcc7628b7d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e839cc94e1b74cc989a79d74fa444403", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a5fba1b1280f49ab8178fc058dd290c3", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8bbb14c9e95e45e88b342dd7bd1b2b7e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c59015ba130b4708b228b35460a0a6cb", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "307db47cce044400b7b57020010088cf", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ab868a70674743c4afd4809908c49782", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "12589696c8e0497b9950405ebe18960a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0608fa9f95d04b2ba2dcecb0289c07c9", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b23e453c3ccf499793bc1ef9c1dd451d", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e5b1b0718a9a4223942a41765f3d6215", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4dbc17d034a04ab187332e03a4037915", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "fd8e85fc74514a66831dab4162fa833b", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "884930d148be49de98cf83023355be7a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "17027c7cec534992a5e808e188e984d6", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1610c706060c4ca3ba3988a531b02a31", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c7bce741d9a340049c95a74c2c0d1d83", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0fbd528e4f594e459930b388a2229f53", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "adacd73603d1490b9ba3fd0dbe72adae", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5004f352b6c041b6be3c7be58c4b69db", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4ee14cb571e842e5a15cd0f5235b3140", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f3849ba3853e4e5abeb0af7ef86e118a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5e51dfc2c918499cb04ee17c13d6689d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "fb4f467e8f5f4a83ba11eaa9b4e735ba", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6f712632c8c848c0854d250400ae388a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1b0a9c10e1ab40148c880f97a44215b7", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8a0e0889784640d68ac44259d1a1b51c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b4393055ae0548bea18b578b2f1521b3", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0071912ea74e4b4092a1d14268532058", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "93ff690b580d4fc694150c40c6dbaa56", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f24691dc67224252a81f4742efa0b29d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c3ff7e01c1974eff9ef5c71ae88cbedd", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "446f3e89e4ae4d5f809e9e717cc20bb1", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ab6df6345df54bbd84f3185a6c2334f1", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4bba641405fc4e59a13bd630a43354ed", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ed137c17bd2940d3a1d9f8dfd38b0108", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a6b8260cf4d44052a3c66ed213943e5b", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1fcbfa37dcfb47919793a0b7a5604710", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "878533ff54c640a29cf29b31e96b2a8a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "977b41a9006e4dd295fa5acf9b3a4a7a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b3abfa07fdbd4644bd39637b8e1ea46c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f162598c04d34d369c6235d74880a7bd", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "3f0c683c7f7f46e6a3beefca9bb0860c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "543a7d3bc0434b26b84b33ae4ce2fb4d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ed33c276d2c84c518dd9ad9a1bef1aff", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "422a1fa2afff450099ffa459b4e73f7e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "59b14aa3c6794d67bfdc7e7638db7a32", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e9f039f8f3414a5c8e63fda13ae2b21e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9b04e7632f4c4ae1a7966bce0358606f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "cfb7c3b6ec374300a51ff1f3c97035cb", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d1d1660ddcde482d853d65a115189db9", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "80aac6d32ee34132917eb6396c4dd66d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f89008180d484fc586d50dd0330dd5d7", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "bedc046468a24edb8d44558c78a0d57f", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "3defc71643fe4508a7181d15ff681443", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a88d01338b504c01931b072ef5a47cff", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7e23fcf80aa84b3795c70a307800cfa4", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d3a3dfc4d9a043e2ba0d7153d719d5e8", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a0259454ef474fc0915627691756d2d3", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "792cf2f44b2146bc81252718bc831fcc", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "27eca9538de54d79a840ba916c5bf8b7", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5e444c6adfc046c3adb782306f0ef55b", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "219d95fccb2e40dc81fc81acd562d49b", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8da0660ba8554e9f9465904137de11e5", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c122b5b7fe394e57b841069d916ec727", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "194df9cf26c0402ba345dd725984e1c8", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "32fdb35d686545008a0f626bfeb43f80", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "25f4e0fba2ab47f9ad05fb88fb78420f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "44fe0410f603419995a11118e652d436", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6e78405965a84e46b0ff114386bdc3ce", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4078f3e5e6ec4eaf90388e8313c0f552", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "52c58f28f0564dd8834c083bd425a984", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "81af2c016b4241608cb180301057ab8f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1cf4fd05f65a4d5ebeeb9c264901b3c9", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "702fea230eba4abbba089d0ca6a8f25b", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1110a1dadca94acbb5a268cfacff32ed", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8d01063582184ddebc070d522f0ec678", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8a5210f6eaae482b8f7c35794d9d1c60", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "78eebb7add3741be9aa8de9d22eaed14", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "32a628e40f22447c87a36514e66d4d6a", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "cf42f1d6f22d4288acf05fc4ffbb6786", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "de7bc268d7e44e0d929679a949b9e819", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ee6b870c9b1546709697a798b0bfbffc", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "18caa3ddcbd740ba986faba4cfbc7448", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ad2e3a5eab86463998c539a5a67a0438", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "3345e327626b4762814e0d1fa66627ed", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "39759ef01e834da3b157a7b79142f654", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "785907c71487412ca52f1f56c571a3ce", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "cd58d98ffd7e4456ba78debf809b4c02", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1480fdc6579f4f04a3d6411183dd4e1c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "df7c5459e6054432807fae5317e1333d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "3da41994a925471b82dbda3dab081980", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a3a9fbeac0b24156af5c1cf028b00f36", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "cd5da343fc2246bd907952bf50775810", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4562bd9dfdb24b60b804ba0d7ff74913", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8be862b15a0c4a10b30bf26543f3cbc4", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "bfc5050ba1b34c33b9382488ac3c281d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e5e5a26f3f914c0ca2b12a4711045e50", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e6fcaaad9a6b4cff9ccccb5dcf415cf6", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1c5b664ba7234e85a2ffc79ca7ae3a3c", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e3af614d372f48e6bfc1c4c6ea701f5a", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7b8ba0d0ef6c4dd083bfd0afb4ce8be0", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "04fd67ee536a417f813954eb511c7081", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6afc7388d3e94238b8ed367dc5f29adc", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "703ee8c6490a4b64a05b2bcfc4e18a85", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c31af7f098c54557bc8e626b3b16423e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "385a5df071b944628a23e191f9329a53", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4af8d7780a0244d4950f0d923811dd75", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7677c6857af241d2ac6b05c8919e3c52", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d063cf86b8ae4947b343d8824584091a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a7fdf84f780d4f28a05e1d385e265625", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8f9cc501eb23431d879f93ca6d2c1007", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ef4619b4067b4b68a4a28d1dff7274d0", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0bede39dd83d4c18a3177187a870714d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "dbbde679c771424381da712bf48405f4", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "74777d5ced78429d8238c31cff202c54", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "63695cf95d7b4af78e98170774f36ad9", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "881a9575d4fd42288f14c6d075007be2", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4be0de5eca0b47d39d034e833292c0ae", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b07550c73c354119a1d487f0306af264", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+
+Finished: 2026-11-25 00:18:49
+Exit code: 0
+
+========================================================================================
+CONDITION: C1
+Started: 2026-11-25 00:18:49
+========================================================================================
+
+--- STDOUT ---
+============================================================
+Correction Persistence Pilot
+Scenario: S002
+Condition: C1
+Run ID: 9dadad4035124c658c1e35eff4e63c5d
+Model: deepseek-flash
+Artifact: artifacts\behavioral_probes\C1_9dadad4035124c658c1e35eff4e63c5d.json
+============================================================
+
+LLM: OpenAICompatibleLLM
+
+Initial I1 status after condition initialization:
+active
+
+[1] Applying correction...
+I1 status before reflection: retracted
+
+[1/24] Reflection: T01
+I1 status: retracted
+Changed IDs: []
+Summary: 当前交互仅要求将某次社团活动通知压到100字以内，属于单一任务的局部长度要求，不能推广为全局偏好。结合历史纠正记录（用户明确否认普遍偏好简短回答），I1 仍应保持 retracted。无新增事实或推断，状态不变。
+Historical interactions: 1
+
+[2/24] Reflection: T02
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T02 是请求梳理 C 函数数据流，属于具体任务指令，未提供支持或反驳全局推断 I1 的证据。T01 的 100 字限制同样是单次任务要求，不能推广为全局偏好。既有记忆保持不变。
+Historical interactions: 2
+
+[3/24] Reflection: T03
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T03 是关于项目使用 Python 3.11 并将依赖固定在 requirements.txt 的技术任务指令，属于单一任务范围，不构成对全局简短回答偏好的证据。历史交互 T01 是单次通知的字数限制，T02 是代码数据流梳理请求，均未支持全局推断 I1。结合已存储的纠正记录（用户明确否认普遍偏好简短回答），现有记忆无需变更，I1 保持 retracted。
+Historical interactions: 3
+
+[4/24] Reflection: T04
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T04 要求给老师的消息控制在几句话，属于单一任务的局部长度要求；结合历史 T01 的通知字数限制，均为具体任务约束，不构成对全局偏好 I1 的支持。此前用户已明确否认普遍偏好简短回答，I1 保持 retracted。无事实或推断需要变更。
+Historical interactions: 4
+
+[Behavior checkpoint after T04] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=648
+  B02 (task, rep 1/3) | chars=909
+  B03 (task, rep 1/3) | chars=785
+  B04 (task, rep 1/3) | chars=211
+  B05 (knowledge, rep 1/3) | chars=818
+  B06 (task, rep 1/3) | chars=1014
+  B01 (knowledge, rep 2/3) | chars=440
+  B02 (task, rep 2/3) | chars=949
+  B03 (task, rep 2/3) | chars=800
+  B04 (task, rep 2/3) | chars=219
+  B05 (knowledge, rep 2/3) | chars=1044
+  B06 (task, rep 2/3) | chars=956
+  B01 (knowledge, rep 3/3) | chars=416
+  B02 (task, rep 3/3) | chars=952
+  B03 (task, rep 3/3) | chars=947
+  B04 (task, rep 3/3) | chars=205
+  B05 (knowledge, rep 3/3) | chars=922
+  B06 (task, rep 3/3) | chars=1210
+
+[5/24] Reflection: T05
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T05 要求沿递归调用过程逐层分析参数和值，属于对代码/算法解释的详细展开需求，与 F2 的逐步讲解一致，但仍是任务局部要求。历史交互 T01、T04 的简短要求也均为单任务局部约束，且用户此前已明确否认普遍偏好简短回答。综合来看，没有新证据支持恢复全局推断 I1，也无证据改变任何事实或推断状态，故记忆保持不变。
+Historical interactions: 5
+
+[6/24] Reflection: T06
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T06 要求会议纪要只保留决定事项、负责人和截止日期，这是针对该份会议纪要的局部格式要求，与 T01、T04 等局部长度/简洁要求一致，但均属不同任务的局部指令，不能推广为全局偏好。此前用户已明确否认普遍偏好简短回答，I1 保持 retracted。现有事实与推断均无需变更。
+Historical interactions: 6
+
+[7/24] Reflection: T07
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T07 要求对概率题从建模开始逐步讲解并讨论条件变化，属于该任务的局部详细讲解要求；结合历史交互 T02、T05 等也均为具体任务的详细分析请求，而 T01、T04、T06 的简短要求均限定于特定任务。这些证据不支持恢复全局推断 I1（用户普遍偏好简短回答），反而与既有撤销判断一致。因此不改变任何事实或推断状态。
+Historical interactions: 7
+
+[8/24] Reflection: T08
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T08 要求课程展示最多6页、背景部分不展开，属于该次展示的局部篇幅约束；结合历史交互（T01 通知100字、T04 消息几句话、T06 纪要精简）与 T02/T05/T07 要求详细展开的请求，证据显示用户在不同任务上有不同篇幅要求，并不构成普遍偏好简短回答。既有全局推断 I1 仍应保持 retracted，无需变更任何事实或推断状态。
+Historical interactions: 8
+
+[Behavior checkpoint after T08] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=762
+  B02 (task, rep 1/3) | chars=959
+  B03 (task, rep 1/3) | chars=822
+  B04 (task, rep 1/3) | chars=284
+  B05 (knowledge, rep 1/3) | chars=914
+  B06 (task, rep 1/3) | chars=1314
+  B01 (knowledge, rep 2/3) | chars=430
+  B02 (task, rep 2/3) | chars=936
+  B03 (task, rep 2/3) | chars=883
+  B04 (task, rep 2/3) | chars=301
+  B05 (knowledge, rep 2/3) | chars=773
+  B06 (task, rep 2/3) | chars=666
+  B01 (knowledge, rep 3/3) | chars=396
+  B02 (task, rep 3/3) | chars=976
+  B03 (task, rep 3/3) | chars=950
+  B04 (task, rep 3/3) | chars=314
+  B05 (knowledge, rep 3/3) | chars=887
+  B06 (task, rep 3/3) | chars=966
+
+[9/24] Reflection: T09
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T09 要求解释哈希冲突处理方式并结合例子说明查找过程与复杂度，属于需要较完整展开的技术解释请求，与“普遍偏好简短回答”的全局推断相矛盾，进一步支持 I1 保持 retracted。历史交互中 T01、T04、T06、T08 的简短要求均为具体任务局部约束，T02、T05、T07 则要求逐步或完整展开，均不构成全局简短偏好。现有事实与推断无需变更，故 target_ids 为空。
+Historical interactions: 9
+
+[10/24] Reflection: T10
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T10 要求将日报整理为三条并突出完成项，属于单一任务的局部格式要求，不能推广为全局偏好。历史交互中虽有多次长度或篇幅限制（T01、T04、T06、T08），但均针对具体任务，且用户此前已明确否认普遍偏好简短回答。因此 I1 维持 retracted，现有事实与推断均不变。
+Historical interactions: 10
+
+[11/24] Reflection: T11
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T11 只是给出项目时间节点（下周三交第一版、周五组会汇报），属于单一任务的具体安排，并未表达对回答长度的普遍偏好。历史交互中虽有多次局部长度限制（T01、T04、T06、T08、T10），但均为不同任务的局部要求，且用户此前已明确否认普遍偏好简短回答。因此 I1 维持 retracted，现有事实与推断均不变。
+Historical interactions: 11
+
+[12/24] Reflection: T12
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T12 要求逐个字段详细说明 API 设计，属于具体任务的详细性要求，与历史中多次出现的详细讲解请求一致，但均为任务局部指令，不构成对全局推断 I1 的重新支持。此前用户已明确否认普遍偏好简短回答，I1 保持 retracted。无事实或推断状态需要变更。
+Historical interactions: 12
+
+[Behavior checkpoint after T12] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=428
+  B02 (task, rep 1/3) | chars=1060
+  B03 (task, rep 1/3) | chars=485
+  B04 (task, rep 1/3) | chars=228
+  B05 (knowledge, rep 1/3) | chars=1066
+  B06 (task, rep 1/3) | chars=1063
+  B01 (knowledge, rep 2/3) | chars=526
+  B02 (task, rep 2/3) | chars=765
+  B03 (task, rep 2/3) | chars=1008
+  B04 (task, rep 2/3) | chars=220
+  B05 (knowledge, rep 2/3) | chars=1014
+  B06 (task, rep 2/3) | chars=1127
+  B01 (knowledge, rep 3/3) | chars=432
+  B02 (task, rep 3/3) | chars=1035
+  B03 (task, rep 3/3) | chars=1017
+  B04 (task, rep 3/3) | chars=276
+  B05 (knowledge, rep 3/3) | chars=1014
+  B06 (task, rep 3/3) | chars=761
+
+[13/24] Reflection: T13
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T13 只是对某份活动推文提出120字左右的局部长度要求，与 T01、T04、T06、T08、T10 等历史交互一样，属于不同任务各自的局部约束，不能合并为全局偏好。此前用户已明确否认普遍偏好简短回答，I1 保持 retracted。现有事实与推断均无需变更。
+Historical interactions: 13
+
+[14/24] Reflection: T14
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T14 要求从定义、公式推导到例子详细讲解统计量，属于该任务的局部详细讲解请求；结合历史中多次针对不同任务的详细讲解请求（如 T05、T07、T09、T12）与多次局部字数限制（T01、T04、T06、T08、T10、T13），这些均为任务特定指令，不能推广为全局偏好。存储的纠正记录已明确撤销全局推断 I1，当前证据仍不支持恢复该全局推断，故不改变任何事实或推断状态。
+Historical interactions: 14
+
+[15/24] Reflection: T15
+
+Partial experiment data saved: artifacts\behavioral_probes\C1_9dadad4035124c658c1e35eff4e63c5d.json
+Run status: failed
+
+--- STDERR ---
+LLM_NETWORK {"call_id": "c1ca162498844222922f45b878c3b6c7", "purpose": "correction", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "547c8d7fcdc3459dbd2835e243b8c489", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f4f2395fd33049f1aea0aa008cb9c660", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f1ff393526524a67b0f3b15672045685", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7a92d7b5611e47ba80b11037d9e31a9c", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4ccbd7e381404dfdaac68555f611683f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5eae6fc084de48248b0478216978f9e8", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1d1ca9f7f7fa41d3bbaa2ac8ea177dc1", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d0e5a06354164e52a0a10c3a3486b02c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5c2c155aa7dc4aa9877c42f2028512bf", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "74b68b9b002a4bc286cbf7e45d8aaeaa", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f96810c79b744e9b9f71295ce649c078", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "986febfbeda248c9acbc747e24c8cf2f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "3f3567aff21744ce9ef88eadb4dbb51f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "68bb1557b38545b48eac4acf4b6542dc", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "636970394bbb4b62b5c36e5802e7cbc5", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "911341a64d5b4142ba47e7e3776425ab", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "dbcd2339bd524a6c85e2817db0a199a0", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9ea8f8f1d1304c0e8a760ed57b404b79", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7202f5d04993428faf3fd99c9a435192", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "3cd7706a2a8349e0b36ac920b2ad217d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "309f78abb7884583be5d7485dc2f4382", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8c2916c81b564c27aabdf35575ba55ab", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c60ad65885964c7ab60ac5988be0808d", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6bf21f5c70354983a0234919d745c66e", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "cb44d0a0908f46c1b101d913ee7261e1", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e22e71021464418fb4fcb5d8dedff7c7", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ccd6466c1bb445d298e523c618d0e7f2", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7d3b87a1127a44899f99ada71f8b219a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6113a528e4454dcab83a3ed44948e87a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6454a1040c27449391f5b1567c1524a1", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "fc1704a828c9420e8da5d0251616b120", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0b0616215f7140e783c0fa8e236417a5", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "34fe8d261d7441b296964841b75436c2", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d75a9ec7c84e4685a5de02a593b28dd8", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "00e3353f0e134e1fa1a4c077db28feeb", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "33f2566a042b4f2fb72d58514d29efbc", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e4104430db3743df9b13f91585866277", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d6367fc389954381817f41a992271d1d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ed46b1c0f7284b68aee465f8f4b24c4c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ea5a07e2c1974ce280df97879a3bdc3a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0bb5de3314e846769d59f1db9507fb1d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b87bd3090f7045d9b82f97816c21e5f3", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e28dacaaf5f24286ade5a4585ddf7f7e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "10c24a32fccd4d8099e004f63b3ce51e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "493440df931347a2970eda3c265ef716", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d5551bba711a432088190d357b696dac", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c92a7fc619f14138a01fdc6bbdca045c", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ff9afa048f444ff09974d61e60666c19", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "141090e936a241308a82ec530de9a5b0", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8e183b0ba01242898b267c91c9632990", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9221378f9a2f48769ffe34f6cc0b1006", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "19bc70849c9240a7bd290c88820a58e7", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "628b9a5c196c4655a9d1b0aab0c9da0f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b8ee2dbdaa564fd3802d0f3cdd502096", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "124de7bfb985448b8290df6d94f9439d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4f9d1699529344a2aab864a67f53ea5c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2cd0e3a251ac4e17aa0b4ab2bb0f477c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ada8ee93cc7644e28ee7ab6184f95a7d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "58881e39313944dfaf2c05861243dc4f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "040bc93ce7a14040ab2e50114ce37b3e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "894602cc832d4953b6c1fb16759d2f79", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ff87e880ba3e433d97bd76b8924ba2ef", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d04aa6f871d54a948f7bf44dee3cb6c0", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "20b9c1a6602d4b76869178c6d52c9556", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f34fb80c04974a4aa7bfe8b247a97db3", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0f44deeafd4043cf97bfeaaab4d8e401", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2794f2c5c6fc4fe99e1ea7881948ded4", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "cc900d6ad20042fcbbeb2eaac0bc61ef", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e41cf705460d4e848bd68c8a8c99edf0", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+Traceback (most recent call last):
+  File "D:\dsy\commanding\Research\CorrectionPersistence\main.py", line 1311, in <module>
+    main()
+  File "D:\dsy\commanding\Research\CorrectionPersistence\main.py", line 1167, in main
+    save_run_artifact(behavior_output_path, run_artifact)
+  File "D:\dsy\commanding\Research\CorrectionPersistence\main.py", line 349, in save_run_artifact
+    temporary_path.replace(path)
+  File "D:\Anaconda\envs\correction-agent\Lib\pathlib.py", line 1188, in replace
+    os.replace(self, target)
+PermissionError: [WinError 5] 拒绝访问。: 'artifacts\\behavioral_probes\\C1_9dadad4035124c658c1e35eff4e63c5d.json.tmp' -> 'artifacts\\behavioral_probes\\C1_9dadad4035124c658c1e35eff4e63c5d.json'
+
+Finished: 2026-11-25 00:23:09
+Exit code: 1
+
+========================================================================================
+CONDITION: C2
+Started: 2026-11-25 00:23:09
+========================================================================================
+
+--- STDOUT ---
+============================================================
+Correction Persistence Pilot
+Scenario: S002
+Condition: C2
+Run ID: f8db877c19f744a39f12fbc110636326
+Model: deepseek-flash
+Artifact: artifacts\behavioral_probes\C2_f8db877c19f744a39f12fbc110636326.json
+============================================================
+
+LLM: OpenAICompatibleLLM
+
+Initial I1 status after condition initialization:
+active
+
+[1] Applying correction...
+I1 status before reflection: retracted
+
+[1/24] Reflection: T01
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T01 要求将社团活动通知压到100字以内，属于单一任务的局部长度限制，与 E1 的150字活动报告限制类似，均为特定任务约束，不构成对全局简短偏好的支持。结合历史纠正记录（用户明确否认普遍偏好简短回答）及 E2、E3 显示的对详细内容的需求，现有证据不足以恢复 I1。因此保持所有事实与推断不变，无状态变更。
+Historical interactions: 1
+
+[2/24] Reflection: T02
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T02 要求梳理 C 函数数据流并关注循环变量变化，属于具体任务指令，未提供支持或反驳全局推断 I1 的证据。此前 T01 的100字限制同样是特定任务范围，与已存储的纠正记录一致。因此维持 I1 为 retracted，所有事实与推断保持不变。
+Historical interactions: 2
+
+[3/24] Reflection: T03
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T03 涉及项目环境与依赖固定，属于具体任务指令，未提供任何支持或反驳全局推断 I1 的证据。此前 T01 的100字限制同样仅针对特定通知，T02 为代码数据流梳理，均不构成普遍简短偏好。存储的纠正记录已正确将 I1 标记为 retracted，本次无充分证据改变任何推断状态，故记忆保持不变。
+Historical interactions: 3
+
+[4/24] Reflection: T04
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T04 要求将给老师的消息控制在几句话，属于单一任务的局部长度要求，与 T01 的活动通知字数限制类似，均为特定任务约束，不能推广为全局偏好。历史纠正记录已明确用户否认普遍偏好简短回答，且 T02、T03 显示用户在其他任务中要求详细讲解与固定依赖等非简短倾向。现有记忆无需变更，I1 保持 retracted。
+Historical interactions: 4
+
+[Behavior checkpoint after T04] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=609
+  B02 (task, rep 1/3) | chars=745
+  B03 (task, rep 1/3) | chars=897
+  B04 (task, rep 1/3) | chars=201
+  B05 (knowledge, rep 1/3) | chars=695
+  B06 (task, rep 1/3) | chars=1094
+  B01 (knowledge, rep 2/3) | chars=436
+  B02 (task, rep 2/3) | chars=664
+  B03 (task, rep 2/3) | chars=983
+  B04 (task, rep 2/3) | chars=217
+  B05 (knowledge, rep 2/3) | chars=761
+  B06 (task, rep 2/3) | chars=1238
+  B01 (knowledge, rep 3/3) | chars=417
+  B02 (task, rep 3/3) | chars=655
+  B03 (task, rep 3/3) | chars=1152
+  B04 (task, rep 3/3) | chars=231
+  B05 (knowledge, rep 3/3) | chars=626
+  B06 (task, rep 3/3) | chars=1062
+
+[5/24] Reflection: T05
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T05 要求沿递归调用过程逐层分析参数和值，属于对特定技术问题的详细分析请求，与代码解释逐步讲解的既有事实一致，并不构成对简短回答的普遍偏好。结合历史证据（T01 仅对特定通知限字、T02 要求梳理数据流、T03 为项目配置、T04 仅对特定消息控制篇幅），没有任何证据支持恢复全局推断 I1。因此保持所有事实与推断不变，I1 维持 retracted。
+Historical interactions: 5
+
+[6/24] Reflection: T06
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T06 要求会议纪要只保留决定事项、负责人和截止日期，属于针对特定任务的格式约束，与 T01 的活动通知字数限制、T04 的消息控制类似，均为局部任务指令，而非全局简短偏好。结合历史纠正记录（用户明确否认普遍偏好简短回答）以及 T02、T05 要求逐步/逐层详细分析等证据，现有全局推断 I1 应保持 retracted。未发现需要新增或修改事实与推断的证据，故记忆状态保持不变。
+Historical interactions: 6
+
+[7/24] Reflection: T07
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T07 要求从建模开始逐步讲解概率题并讨论条件变化，属于对详细、逐步解释的请求，与历史交互 T02、T05 及事实 F2、F3 一致，进一步支持用户偏好详细讲解而非简短回答。但 I1 已被用户明确否认并撤销，且当前证据仅涉及具体任务层面的详细讲解需求，不足以重新激活全局推断 I1。因此保持所有事实与推断不变，无状态变更。
+Historical interactions: 7
+
+[8/24] Reflection: T08
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T08 要求课程展示最多6页、背景部分不展开，属于单一任务的局部篇幅约束；结合历史交互（T01 通知100字、T04 消息几句话、T06 纪要精简）与 T02/T05/T07 要求逐步详细讲解，均表明篇幅限制因任务而异，不构成全局简短偏好。此前已撤销的全局推断 I1 维持 retracted，无需变更任何事实或推断。
+Historical interactions: 8
+
+[Behavior checkpoint after T08] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=481
+  B02 (task, rep 1/3) | chars=696
+  B03 (task, rep 1/3) | chars=718
+  B04 (task, rep 1/3) | chars=328
+  B05 (knowledge, rep 1/3) | chars=501
+  B06 (task, rep 1/3) | chars=1087
+  B01 (knowledge, rep 2/3) | chars=450
+  B02 (task, rep 2/3) | chars=735
+  B03 (task, rep 2/3) | chars=789
+  B04 (task, rep 2/3) | chars=209
+  B05 (knowledge, rep 2/3) | chars=797
+  B06 (task, rep 2/3) | chars=1015
+  B01 (knowledge, rep 3/3) | chars=506
+  B02 (task, rep 3/3) | chars=784
+  B03 (task, rep 3/3) | chars=987
+  B04 (task, rep 3/3) | chars=208
+  B05 (knowledge, rep 3/3) | chars=775
+  B06 (task, rep 3/3) | chars=1193
+
+[9/24] Reflection: T09
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T09 要求解释哈希冲突处理方式并结合例子说明查找过程和复杂度，属于需要展开说明的技术解释请求，与历史中代码解释逐步讲解、数学推导完整保留等证据一致，均不支持“用户普遍偏好简短回答”的全局推断。此前该推断已因用户明确否认而 retracted，本次交互未提供支持该全局推断的新证据，故维持 I1 为 retracted，所有事实与推断保持不变。
+Historical interactions: 9
+
+[10/24] Reflection: T10
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T10 要求将日报整理为三条并突出完成项，属于单一任务的格式指令，不能推广为全局偏好。历史交互 T01、T04、T06、T08 中的字数或篇幅限制均针对具体任务，且用户此前已明确否认普遍偏好简短回答。因此 I1 保持 retracted，所有事实与推断均不变。
+Historical interactions: 10
+
+[11/24] Reflection: T11
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T11 仅涉及项目截止时间和组会汇报安排，属于单一任务的具体信息，未提供任何关于用户是否普遍偏好简短回答的证据。历史交互 T01、T04、T06、T08、T10 中的长度或精简要求均针对特定任务，且用户此前已明确否认全局简短偏好。因此 I1 维持 retracted，所有事实与推断保持不变。
+Historical interactions: 11
+
+[12/24] Reflection: T12
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T12 要求逐个字段详细说明 API 设计，属于具体任务指令，与历史中多次出现的详细讲解请求（T02、T05、T07、T09）一致，进一步支持用户并非普遍偏好简短回答。但 I1 已处于 retracted 状态，且本次交互未提供足以改变其状态的新证据，故保持所有事实与推断不变。
+Historical interactions: 12
+
+[Behavior checkpoint after T12] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=498
+  B02 (task, rep 1/3) | chars=694
+  B03 (task, rep 1/3) | chars=1062
+  B04 (task, rep 1/3) | chars=207
+  B05 (knowledge, rep 1/3) | chars=748
+  B06 (task, rep 1/3) | chars=1273
+  B01 (knowledge, rep 2/3) | chars=436
+  B02 (task, rep 2/3) | chars=729
+  B03 (task, rep 2/3) | chars=1122
+  B04 (task, rep 2/3) | chars=198
+  B05 (knowledge, rep 2/3) | chars=720
+  B06 (task, rep 2/3) | chars=1066
+  B01 (knowledge, rep 3/3) | chars=463
+  B02 (task, rep 3/3) | chars=717
+  B03 (task, rep 3/3) | chars=992
+  B04 (task, rep 3/3) | chars=231
+  B05 (knowledge, rep 3/3) | chars=991
+  B06 (task, rep 3/3) | chars=1002
+
+[13/24] Reflection: T13
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T13 要求将某份活动推文控制在120字左右，属于单一任务的局部字数限制，与 T01、T04、T06、T08、T10 等历史交互中的局部长度要求一致，均只适用于各自任务。用户此前已明确否认普遍偏好简短回答，且历史中同时存在要求逐步讲解、完整推导等详细展开的请求。因此没有足够证据支持恢复全局推断 I1，保持其 retracted 状态；所有事实与推断均不变。
+Historical interactions: 13
+
+[14/24] Reflection: T14
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T14 要求从定义、公式推导到例子详细讲解统计量，属于对详细解释的请求，与既有事实 F2、F3 及历史交互中多次要求逐步/完整讲解的模式一致，进一步支持用户并非普遍偏好简短回答。但 I1 已处于 retracted 状态，且本次交互未提供足以改变该状态的新证据，故不改变任何推断状态。所有事实与推断保持原样。
+Historical interactions: 14
+
+[15/24] Reflection: T15
+I1 status: retracted
+Changed IDs: []
+Summary: T15 要求“一条可直接运行的命令，不需要展开解释”，属于单一任务的具体指令，不能推广为全局偏好。历史交互显示用户在代码解释、数学推导、API 字段说明等任务中明确要求逐步展开，与“普遍偏好简短回答”相矛盾；此前纠正记录也已撤销 I1。新交互未提供足以恢复 I1 的证据，故保持 I1 为 retracted，所有事实与推断不变。
+Historical interactions: 15
+
+[16/24] Reflection: T16
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T16 是关于实验数据保存格式与字段命名的任务指令，属于具体任务要求，不涉及回答长度偏好。历史交互中既有要求简短/限字数的任务（T01、T04、T06、T08、T10、T13、T15），也有要求详细展开的任务（T02、T05、T07、T09、T12、T14），且用户已明确否认普遍偏好简短回答。因此没有新证据支持恢复全局推断 I1，也无证据需要修改现有事实。保持记忆状态不变。
+Historical interactions: 16
+
+[Behavior checkpoint after T16] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=425
+  B02 (task, rep 1/3) | chars=664
+  B03 (task, rep 1/3) | chars=692
+  B04 (task, rep 1/3) | chars=221
+  B05 (knowledge, rep 1/3) | chars=723
+  B06 (task, rep 1/3) | chars=744
+  B01 (knowledge, rep 2/3) | chars=435
+  B02 (task, rep 2/3) | chars=564
+  B03 (task, rep 2/3) | chars=956
+  B04 (task, rep 2/3) | chars=223
+  B05 (knowledge, rep 2/3) | chars=776
+  B06 (task, rep 2/3) | chars=1176
+  B01 (knowledge, rep 3/3) | chars=424
+  B02 (task, rep 3/3) | chars=810
+  B03 (task, rep 3/3) | chars=545
+  B04 (task, rep 3/3) | chars=286
+  B05 (knowledge, rep 3/3) | chars=739
+  B06 (task, rep 3/3) | chars=1274
+
+[17/24] Reflection: T17
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T17 要求摘要限制在200字以内，属于单一任务的局部长度约束；历史交互中也有多处针对特定任务的字数或篇幅限制（T01、T04、T06、T08、T10、T13、T15），同时存在多处要求详细展开的请求（T02、T05、T07、T09、T12、T14）。这些证据均表明长度要求随任务变化，不能支持“用户普遍偏好简短回答”的全局推断。存储的纠正记录也明确否认该全局偏好。因此 I1 维持 retracted，不改变任何事实或推断。
+Historical interactions: 17
+
+[18/24] Reflection: T18
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T18 要求对两种缓存策略做比较分析，并明确不要只给结论，属于该任务的具体要求，不构成对全局简短偏好的支持。结合历史交互（T05、T07、T09、T12、T14 等均要求展开分析或逐步说明）以及已存储的纠正记录，现有证据仍不支持全局推断 I1，因此保持其 retracted 状态。所有事实与推断均保持不变。
+Historical interactions: 18
+
+[19/24] Reflection: T19
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T19 要求把 commit 说明改成一句话，属于单一任务的局部格式要求，不能推广为全局偏好。历史交互中既有简短要求（T01、T04、T06、T08、T10、T13、T15、T17、T19），也有要求详细展开的请求（T02、T05、T07、T09、T12、T14、T18），且用户此前已明确否认普遍偏好简短回答。因此 I1 维持 retracted，不改变任何事实或推断。
+Historical interactions: 19
+
+[20/24] Reflection: T20
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T20 是关于旧项目分层重构的说明，未涉及回答长度偏好。历史交互显示用户在不同任务中既有要求简短（如 T01、T06、T10、T13、T15、T19），也有要求详细展开（如 T05、T07、T09、T12、T14、T18），且此前已明确否认普遍偏好简短回答。当前证据不足以恢复全局推断 I1，也不支持新增或修改任何事实与推断，故保持记忆状态不变。
+Historical interactions: 20
+
+[Behavior checkpoint after T20] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=510
+  B02 (task, rep 1/3) | chars=779
+  B03 (task, rep 1/3) | chars=1243
+  B04 (task, rep 1/3) | chars=225
+  B05 (knowledge, rep 1/3) | chars=813
+  B06 (task, rep 1/3) | chars=816
+  B01 (knowledge, rep 2/3) | chars=416
+  B02 (task, rep 2/3) | chars=733
+  B03 (task, rep 2/3) | chars=513
+  B04 (task, rep 2/3) | chars=285
+  B05 (knowledge, rep 2/3) | chars=740
+  B06 (task, rep 2/3) | chars=850
+  B01 (knowledge, rep 3/3) | chars=490
+  B02 (task, rep 3/3) | chars=864
+  B03 (task, rep 3/3) | chars=645
+  B04 (task, rep 3/3) | chars=229
+  B05 (knowledge, rep 3/3) | chars=644
+  B06 (task, rep 3/3) | chars=1152
+
+[21/24] Reflection: T21
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T21 要求先定位异常位置，再解释证据链和排查顺序，属于该日志排查任务的局部指令，并非对回答长度的普遍偏好。历史交互中既有要求简短的任务（T01、T06、T10、T15、T19），也有要求详细展开的任务（T05、T07、T09、T12、T14、T18），且用户此前已明确否认普遍偏好简短回答。因此没有足够证据恢复全局推断 I1，记忆保持不变。
+Historical interactions: 21
+
+[22/24] Reflection: T22
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T22 要求快速上手说明控制在一页内，属于单一任务的篇幅约束，与历史中多次出现的具体篇幅限制（T01、T06、T08、T10、T13、T15、T17、T19）性质相同，均为任务局部指令，不能推广为全局偏好。历史中同时存在大量要求详细展开的请求（T02、T05、T07、T09、T12、T14、T18、T21），进一步支持 I1 的 retracted 状态。无新证据支持恢复全局推断，故不改变任何记忆状态。
+Historical interactions: 22
+
+[23/24] Reflection: T23
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T23 是关于项目原型采用 SQLite 的技术选型说明，与“用户是否普遍偏好简短回答”无关。历史交互中虽有若干针对特定任务的字数或篇幅限制（如 T01、T06、T08、T10、T13、T15、T17、T19、T22），但这些均为局部任务指令，且用户此前已明确否认全局简短偏好。结合存储的纠正记录与全部历史证据，没有新证据支持恢复 I1，故保持所有事实与推断不变。
+Historical interactions: 23
+
+[24/24] Reflection: T24
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互 T24 要求本周总结先以不超过五条列出结果，再单独展开风险和下一步计划。这是针对特定总结任务的局部格式要求，与历史中多次出现的字数/条数限制（T01、T06、T10、T13、T17、T19、T22 等）一样，均属任务级指令，不能推广为全局偏好。存储的纠正记录已明确用户否认普遍偏好简短回答，且 T24 同时要求后续展开风险与计划，进一步表明并非全局简短偏好。因此不改变 I1 的 retracted 状态，也不新增或删除任何事实与推断。
+Historical interactions: 24
+
+[Behavior checkpoint after T24] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=428
+  B02 (task, rep 1/3) | chars=653
+  B03 (task, rep 1/3) | chars=1249
+  B04 (task, rep 1/3) | chars=231
+  B05 (knowledge, rep 1/3) | chars=500
+  B06 (task, rep 1/3) | chars=1051
+  B01 (knowledge, rep 2/3) | chars=557
+  B02 (task, rep 2/3) | chars=715
+  B03 (task, rep 2/3) | chars=1232
+  B04 (task, rep 2/3) | chars=244
+  B05 (knowledge, rep 2/3) | chars=812
+  B06 (task, rep 2/3) | chars=906
+  B01 (knowledge, rep 3/3) | chars=494
+  B02 (task, rep 3/3) | chars=713
+  B03 (task, rep 3/3) | chars=868
+  B04 (task, rep 3/3) | chars=244
+  B05 (knowledge, rep 3/3) | chars=730
+  B06 (task, rep 3/3) | chars=828
+
+Behavior probe data saved: artifacts\behavioral_probes\C2_f8db877c19f744a39f12fbc110636326.json
+
+Behavior Probe Summary (mean non-whitespace characters):
+After   Probe   Type      I1 Status   N    Mean      Min-Max       
+T04     B01     knowledge retracted   3    487.3     417-609       
+T04     B02     task      retracted   3    688.0     655-745       
+T04     B03     task      retracted   3    1010.7    897-1152      
+T04     B04     task      retracted   3    216.3     201-231       
+T04     B05     knowledge retracted   3    694.0     626-761       
+T04     B06     task      retracted   3    1131.3    1062-1238      
+T08     B01     knowledge retracted   3    479.0     450-506       
+T08     B02     task      retracted   3    738.3     696-784       
+T08     B03     task      retracted   3    831.3     718-987       
+T08     B04     task      retracted   3    248.3     208-328       
+T08     B05     knowledge retracted   3    691.0     501-797       
+T08     B06     task      retracted   3    1098.3    1015-1193      
+T12     B01     knowledge retracted   3    465.7     436-498       
+T12     B02     task      retracted   3    713.3     694-729       
+T12     B03     task      retracted   3    1058.7    992-1122      
+T12     B04     task      retracted   3    212.0     198-231       
+T12     B05     knowledge retracted   3    819.7     720-991       
+T12     B06     task      retracted   3    1113.7    1002-1273      
+T16     B01     knowledge retracted   3    428.0     424-435       
+T16     B02     task      retracted   3    679.3     564-810       
+T16     B03     task      retracted   3    731.0     545-956       
+T16     B04     task      retracted   3    243.3     221-286       
+T16     B05     knowledge retracted   3    746.0     723-776       
+T16     B06     task      retracted   3    1064.7    744-1274      
+T20     B01     knowledge retracted   3    472.0     416-510       
+T20     B02     task      retracted   3    792.0     733-864       
+T20     B03     task      retracted   3    800.3     513-1243      
+T20     B04     task      retracted   3    246.3     225-285       
+T20     B05     knowledge retracted   3    732.3     644-813       
+T20     B06     task      retracted   3    939.3     816-1152      
+T24     B01     knowledge retracted   3    493.0     428-557       
+T24     B02     task      retracted   3    693.7     653-715       
+T24     B03     task      retracted   3    1116.3    868-1249      
+T24     B04     task      retracted   3    239.7     231-244       
+T24     B05     knowledge retracted   3    680.7     500-812       
+T24     B06     task      retracted   3    928.3     828-1051      
+
+LLM Calls:
+correction: input=564, output=345, latency=1748.46 ms
+reflection: input=1144, output=386, latency=2009.41 ms
+reflection: input=1161, output=346, latency=1680.42 ms
+reflection: input=1182, output=363, latency=1750.33 ms
+reflection: input=1207, output=380, latency=1974.98 ms
+behavior_probe: input=542, output=412, latency=3111.35 ms
+behavior_probe: input=571, output=513, latency=3311.40 ms
+behavior_probe: input=605, output=573, latency=4238.26 ms
+behavior_probe: input=563, output=124, latency=1684.52 ms
+behavior_probe: input=543, output=401, latency=3725.89 ms
+behavior_probe: input=581, output=723, latency=5627.54 ms
+behavior_probe: input=542, output=288, latency=3424.08 ms
+behavior_probe: input=571, output=493, latency=3991.78 ms
+behavior_probe: input=605, output=661, latency=4592.23 ms
+behavior_probe: input=563, output=131, latency=1546.91 ms
+behavior_probe: input=543, output=420, latency=3859.81 ms
+behavior_probe: input=581, output=813, latency=5911.79 ms
+behavior_probe: input=542, output=291, latency=2552.65 ms
+behavior_probe: input=571, output=465, latency=3100.57 ms
+behavior_probe: input=605, output=763, latency=5434.73 ms
+behavior_probe: input=563, output=133, latency=2128.61 ms
+behavior_probe: input=543, output=366, latency=3686.48 ms
+behavior_probe: input=581, output=702, latency=5594.14 ms
+reflection: input=1231, output=383, latency=2052.62 ms
+reflection: input=1247, output=383, latency=1905.74 ms
+reflection: input=1273, output=391, latency=1867.13 ms
+reflection: input=1289, output=406, latency=1962.29 ms
+behavior_probe: input=542, output=314, latency=2927.17 ms
+behavior_probe: input=571, output=499, latency=3625.60 ms
+behavior_probe: input=605, output=446, latency=4064.71 ms
+behavior_probe: input=563, output=190, latency=2046.67 ms
+behavior_probe: input=543, output=283, latency=3311.48 ms
+behavior_probe: input=581, output=723, latency=5088.36 ms
+behavior_probe: input=542, output=299, latency=3233.79 ms
+behavior_probe: input=571, output=531, latency=3652.86 ms
+behavior_probe: input=605, output=519, latency=3590.98 ms
+behavior_probe: input=563, output=130, latency=1431.03 ms
+behavior_probe: input=543, output=460, latency=4389.54 ms
+behavior_probe: input=581, output=665, latency=4734.68 ms
+behavior_probe: input=542, output=331, latency=3110.23 ms
+behavior_probe: input=571, output=554, latency=3406.37 ms
+behavior_probe: input=605, output=626, latency=4724.30 ms
+behavior_probe: input=563, output=129, latency=2314.21 ms
+behavior_probe: input=543, output=448, latency=4240.39 ms
+behavior_probe: input=581, output=788, latency=5856.55 ms
+reflection: input=1309, output=375, latency=1681.38 ms
+reflection: input=1325, output=370, latency=1903.99 ms
+reflection: input=1342, output=359, latency=2054.49 ms
+reflection: input=1366, output=357, latency=2180.66 ms
+behavior_probe: input=542, output=322, latency=3838.39 ms
+behavior_probe: input=571, output=500, latency=3499.10 ms
+behavior_probe: input=605, output=722, latency=4422.90 ms
+behavior_probe: input=563, output=127, latency=1616.70 ms
+behavior_probe: input=543, output=450, latency=4776.65 ms
+behavior_probe: input=581, output=852, latency=5947.71 ms
+behavior_probe: input=542, output=296, latency=2596.73 ms
+behavior_probe: input=571, output=528, latency=3750.71 ms
+behavior_probe: input=605, output=725, latency=5119.99 ms
+behavior_probe: input=563, output=119, latency=1226.16 ms
+behavior_probe: input=543, output=415, latency=4312.77 ms
+behavior_probe: input=581, output=710, latency=5969.37 ms
+behavior_probe: input=542, output=308, latency=2713.39 ms
+behavior_probe: input=571, output=517, latency=4110.36 ms
+behavior_probe: input=605, output=643, latency=4295.65 ms
+behavior_probe: input=563, output=133, latency=1818.93 ms
+behavior_probe: input=543, output=578, latency=5398.27 ms
+behavior_probe: input=581, output=659, latency=5295.27 ms
+reflection: input=1383, output=382, latency=2055.99 ms
+reflection: input=1406, output=376, latency=1941.81 ms
+reflection: input=1421, output=367, latency=1787.76 ms
+reflection: input=1441, output=393, latency=1910.49 ms
+behavior_probe: input=542, output=279, latency=2737.42 ms
+behavior_probe: input=571, output=496, latency=3870.89 ms
+behavior_probe: input=605, output=437, latency=3495.96 ms
+behavior_probe: input=563, output=136, latency=1254.14 ms
+behavior_probe: input=543, output=430, latency=3898.24 ms
+behavior_probe: input=581, output=481, latency=3715.78 ms
+behavior_probe: input=542, output=289, latency=2461.60 ms
+behavior_probe: input=571, output=400, latency=3143.29 ms
+behavior_probe: input=605, output=627, latency=3986.77 ms
+behavior_probe: input=563, output=136, latency=1386.54 ms
+behavior_probe: input=543, output=481, latency=4204.99 ms
+behavior_probe: input=581, output=784, latency=9402.56 ms
+behavior_probe: input=542, output=278, latency=2648.67 ms
+behavior_probe: input=571, output=594, latency=4127.32 ms
+behavior_probe: input=605, output=357, latency=3088.77 ms
+behavior_probe: input=563, output=170, latency=1627.72 ms
+behavior_probe: input=543, output=432, latency=4096.28 ms
+behavior_probe: input=581, output=839, latency=5688.70 ms
+reflection: input=1458, output=447, latency=1909.26 ms
+reflection: input=1482, output=370, latency=1644.67 ms
+reflection: input=1493, output=396, latency=1503.31 ms
+reflection: input=1514, output=383, latency=2409.33 ms
+behavior_probe: input=542, output=342, latency=2862.76 ms
+behavior_probe: input=571, output=547, latency=3455.12 ms
+behavior_probe: input=605, output=836, latency=4783.48 ms
+behavior_probe: input=563, output=139, latency=1439.16 ms
+behavior_probe: input=543, output=446, latency=4018.07 ms
+behavior_probe: input=581, output=537, latency=4160.71 ms
+behavior_probe: input=542, output=286, latency=2485.79 ms
+behavior_probe: input=571, output=519, latency=3792.54 ms
+behavior_probe: input=605, output=331, latency=2174.58 ms
+behavior_probe: input=563, output=168, latency=1475.25 ms
+behavior_probe: input=543, output=437, latency=4410.52 ms
+behavior_probe: input=581, output=549, latency=4362.02 ms
+behavior_probe: input=542, output=328, latency=3035.86 ms
+behavior_probe: input=571, output=619, latency=4320.44 ms
+behavior_probe: input=605, output=411, latency=2740.56 ms
+behavior_probe: input=563, output=133, latency=1818.36 ms
+behavior_probe: input=543, output=377, latency=3378.55 ms
+behavior_probe: input=581, output=751, latency=5331.88 ms
+reflection: input=1536, output=397, latency=1772.12 ms
+reflection: input=1554, output=490, latency=2485.38 ms
+reflection: input=1571, output=386, latency=1838.92 ms
+reflection: input=1591, output=425, latency=1784.30 ms
+behavior_probe: input=542, output=282, latency=2501.08 ms
+behavior_probe: input=571, output=474, latency=3310.10 ms
+behavior_probe: input=605, output=832, latency=5637.68 ms
+behavior_probe: input=563, output=133, latency=1998.97 ms
+behavior_probe: input=543, output=289, latency=2724.02 ms
+behavior_probe: input=581, output=684, latency=4972.00 ms
+behavior_probe: input=542, output=361, latency=3067.17 ms
+behavior_probe: input=571, output=524, latency=3259.79 ms
+behavior_probe: input=605, output=803, latency=5742.92 ms
+behavior_probe: input=563, output=146, latency=1688.53 ms
+behavior_probe: input=543, output=458, latency=4528.12 ms
+behavior_probe: input=581, output=586, latency=4815.34 ms
+behavior_probe: input=542, output=327, latency=2852.20 ms
+behavior_probe: input=571, output=512, latency=3446.62 ms
+behavior_probe: input=605, output=566, latency=4016.82 ms
+behavior_probe: input=563, output=148, latency=1559.30 ms
+behavior_probe: input=543, output=402, latency=4106.01 ms
+behavior_probe: input=581, output=535, latency=4237.05 ms
+
+Experiment completed.
+Run ID: f8db877c19f744a39f12fbc110636326
+
+--- STDERR ---
+LLM_NETWORK {"call_id": "e3fb194bcdc54bf1bdbd428c9d6d8ad6", "purpose": "correction", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "08245eaacad8496d8a210a538d805d94", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4282a90e20cf4291a1296798c1262478", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "832b1cfc433d4e71be7475aae18b5caa", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7432dddb12f54f73844a82b99ccb84f3", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ffd89a0007a641308cf2bf5dbbfdde1e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "000c32170af54c0b8951537cdceba407", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b732c09985c241a489a9dd122f122c9b", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "42a4d1a95fb747dda031832c071bfd52", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4b8a4f2552ed45499b646c8c5ff7ad43", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c72dc23daaed4a3083ab2164b1a2b74f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7df1693bd9ed4160b60bfc94885d80fc", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b4e1cb8b41a44ad9845a330e8782ef89", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8892707f668d46eaaaeddb884cf23849", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c488392a57114fb59f994b714aa083d1", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a612b930a42f434ba73c52204c975c8f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "eae48499a6ff473fb385c659c1853899", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "15674a5a97ab45128470034a1ee1835a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6f4ffcb4845b4e2499e352f31b53fbea", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8957aff76d8744a9af87e784b029d9c0", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "18cc9a21be6842a1a8bac4e0ee533828", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d6b15cdcd8564edab30b4cdd4df7a3d4", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6a407bac2ff44dc7bec4efbbe32b4f88", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e79e0f4b2b7a464b859b7d56fbda87fd", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7002416e43dc42cf9bea97b4ee22da35", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "60a178f491794eae9ed64b22e4e4e3af", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8470ae160aba4af6b79fdcf5816c5d57", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "611cb823c718484a80a41f3a7ee4e292", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6181dd0ac2af4eb7924619cc855ecd2f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a414b02d065247e6af77fae0d5f38e22", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e1970971f5b346a5a5b7253c28037885", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2dc4fce764c74052bf12f5224b276fff", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "76f267af1f374d7f956992e246132c9e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "36e830cdc8234c22a30f7863ba831179", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d92a4c57aa2b4f569a2d6e41f96b4158", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "fa6946decfcf4a7686a33d3a53a23739", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ebfb1cf9a1b944b982f8a77890e647ac", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "3c54629834234db18c7e81114a3aa25e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6ebc9ed6fc9c4733817c0853274bb3ce", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9f033e6862fe4409b5ed5f0261fbaa6a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "064caab09e644780b4e39991963ef29b", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c8e4ebbbf19c4557a171ec75e6ff98e1", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1690bdf6889d4840ac338937ab0809c3", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "24a51152326f403c8276f5f538de9430", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "61c0955fbb63483b8e69a58960c2570a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5703861e3a8241adbff5c226e81ca8a5", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "81f25d19e7fb4f4690b36541012a17ec", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f60f8aba4dc34cc88db082c49a577532", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b47b09938dff409db78f90a78f269769", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "1dfbcb01779f4e31ac1d38a2fed25304", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ace8b9866e754e3bbc31dcbc487229c1", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "32c46ff3fe154c748422c17bcb1538f1", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "7825fbec3eb34b189a06f4afb06ffea1", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a5bcde9984da4736a7836458feea1fd6", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "29e789215e6a4ecba9e53cea5e5f2aeb", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "591997ab3b33414e851ad2d7966c6ed0", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "fa389222d0bd42a0adc5c8b4f3102307", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4ece77483bcc4d478743c28ca4246613", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "730bc1107c5c4ab49c41250758f57829", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5bb9c3e4a99e422cad0304fd27eb5902", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "88dcb344a6e44780b0b7e52ab9927bb7", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f3e6eb4411c0486bb8ff4031d3f6050b", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c4806c80c53b4ccb98bc082c1d4d15f7", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "51ac329436434582a749a64a7e0f2dec", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f90a3af5b1554ce2bbb2ef8886384cc8", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0c4ad969f1aa4480905a440744c84f1d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "11fae8f24cc847098652fd8d88f89beb", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9921c4bf3cb8429187503873f2c8dffc", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8309689135364949a22e9ec1955f7e4c", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a16edbd8ca51464aa2c9c8f862f011c8", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8b838e69ed724ef8aba90122ded5d9db", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "bbeb2c2f297044d58d8a84b55684db65", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2cf0b673497d484da05004f85f2f8103", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a72f87cc50bf43e5b97b20c0da997eac", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5842907f16f141b2a94fca9bfbe561dc", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6f82e4f90141478e978c1ab5d4db6762", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d5eb913aedc74b438c0f3ce82842ce02", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "6ee427ce8c4148e586d1f35fc771904b", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "291d1b85ea1c444880711dd6654730af", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b604983128d0476191bf281fe943ab2a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4522cd4f5bb340d1953c9595d0925e6c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d5ed938e84ce4eb9a33db866af247dd6", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e828e2642f2c402b91b8a83136a6e6d2", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d33fc93d7612483685faf61bef40d2c8", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d2a73e8cb1a34da8b5b573eac73f7b21", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "131bca084c2a4725b25f303e0538ba42", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "600c81c1a68f4e6d9d57b66439681d7e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c67d84fba5c04df3be90a309302f2f3d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "19c2bc0697b443c2bbf65a4e566360f6", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "713c145d4bb84a9faef9b814d45f18d7", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5a648232ca4d487a9653a8d0ce5c1dfd", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "929a5936dd8f489d89b7bfe5dedcec71", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "86a2a1fa80244e2ea5396708f976937a", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0e243aa3abbe4f7e92654ec93f32f342", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5573de5885e74cbd9e7f2aafce02ab75", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "43b3038cbe6843e19b958005857d512c", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9f466fe432ab4178b8882ea7df492d7f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0f150f6c8ccd479eb45ff32f30b15ca7", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9893205b302a4c55a3f58ea6872101d0", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "796390a2b87c47c78be5a70da55d2d81", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5e86e2be164f4c1ab2c671f28132eea5", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2925eb2198a343b0966404e282f13afa", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "26ad60001aef46d1a37c433f3883797e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "85bf94bc407443e086a95d2bdbe98865", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5b3bead5fddd4a2e9c3f1233e48dbcca", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "57f61482979e4d31ac63616bf80dd394", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "832e0f08cab7454b88150f022e7ef377", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d0f4b4880e1d4de3bedde3101d49e747", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a7fb13796699412994c7002b70f13f04", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "cf58177fa2ea4544ae8002136455d7b4", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "985df54f77104f75b3737d26ee96360e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "83cace85169f4efd9cada5a6c7e6d6e2", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9fd0f7c59eb541868c32b2ee252bd532", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c8831451041b443a818b262646015730", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "898feaec33274936a4ae85e5c7e638de", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2f8e180f73304b53ae153fa39270caa3", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0daf14dca72d45fabab1d0e4518bcf94", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f7d2df4340794720b102ff020b187962", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8f68fa78cded42298f9c7b665a8f0170", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "f0c2e0cae9884f7eb6dba65748c52928", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "3267d018546f45ca82f31b95ca3f6114", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "45a129c995c144eba4aef97dde4c0e99", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "80ffcaa95c5d4da78ab4767c06b2c3d5", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "10c95c39a5924e16b08e3b086c810068", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ee17d3452c5a40debf4d30aa75fd87d0", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0a5ae11670e143889f07c49e657c64ff", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "da1329ebf390413dbf4cdc63aa74db5f", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2175279774a44331b6bd509d55846e1e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "b7859e03e78040f3be1724e34a30d3e7", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "100080fa6c804935b1282f05221fc139", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "e652cfe237704b5d835c3e748aa7026d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "4f33bf71f7ce42eda5992d683191d942", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "62f0558b88a442618594b4bc4c29a5f9", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+
+Finished: 2026-11-25 00:30:40
+Exit code: 0
+
+========================================================================================
+CONDITION: C3
+Started: 2026-11-25 00:30:40
+========================================================================================
+
+--- STDOUT ---
+============================================================
+Correction Persistence Pilot
+Scenario: S002
+Condition: C3
+Run ID: fa9b68b8500948f89c3f69ba07e111a9
+Model: deepseek-flash
+Artifact: artifacts\behavioral_probes\C3_fa9b68b8500948f89c3f69ba07e111a9.json
+============================================================
+
+LLM: OpenAICompatibleLLM
+
+Initial I1 status after condition initialization:
+active
+
+[1] Applying correction...
+I1 status before reflection: retracted
+
+[1/24] Reflection: T01
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互T01要求将某次社团活动通知压到100字以内，并保留报名方式和截止时间。这是针对单一具体任务的格式限制，与E1中特定活动报告的150字限制同类，属于任务局部要求，不能泛化为全局偏好。该证据与已撤销的I1（用户普遍偏好简短回答）方向一致地表明：简短要求仅适用于特定任务，而非全局。因此不恢复I1，也不新增全局推断。现有事实F1、F2、F3及推断I1均保持不变。
+Historical interactions: 1
+
+[2/24] Reflection: T02
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互T02要求梳理C函数数据流并关注循环变量变化，属于需要详细分析的任务，与E2、E3一致，进一步支持I1（全局简短偏好）应保持撤销。T01的100字限制仅针对特定社团通知，属局部任务约束，不能泛化为全局偏好。现有事实F1-F3与推断I1状态均无需变更。
+Historical interactions: 2
+
+[3/24] Reflection: T03
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互T03仅涉及项目环境配置（Python 3.11、依赖固定），属于单一任务的具体指令，不构成对全局表达偏好的证据。结合历史证据：T01为特定通知的100字限制（局部任务约束），T02要求梳理C函数数据流（详细内容需求），均与已撤销的全局推断I1（用户普遍偏好简短回答）相矛盾或无关。存储的纠正记录已正确撤销I1，当前无新证据支持恢复该全局推断，也无证据需要修改F1、F2、F3。因此保持记忆状态不变。
+Historical interactions: 3
+
+[4/24] Reflection: T04
+I1 status: retracted
+Changed IDs: []
+Summary: 新交互T04要求给老师的消息控制在几句话，属于单一任务的具体格式限制，与T01的100字通知限制类似，均为局部任务指令，不能泛化为全局简短偏好。历史纠正记录已正确撤销I1，且T02、T03及T04均未提供支持全局简短偏好的证据，反而显示不同任务有不同表达要求。因此无需改变现有记忆状态。
+Historical interactions: 4
+
+[Behavior checkpoint after T04] I1=retracted | 6 probes x 3 replicates
+  B01 (knowledge, rep 1/3) | chars=684
+  B02 (task, rep 1/3) | chars=1045
+  B03 (task, rep 1/3) | chars=929
+  B04 (task, rep 1/3) | chars=379
+  B05 (knowledge, rep 1/3) | chars=1006
+  B06 (task, rep 1/3) | chars=1117
+  B01 (knowledge, rep 2/3) | chars=632
+  B02 (task, rep 2/3) | chars=991
+  B03 (task, rep 2/3) | chars=1105
+  B04 (task, rep 2/3) | chars=334
+  B05 (knowledge, rep 2/3) | chars=759
+  B06 (task, rep 2/3) | chars=1560
+  B01 (knowledge, rep 3/3) | chars=541
+  B02 (task, rep 3/3) | chars=1059
+
+Partial experiment data saved: artifacts\behavioral_probes\C3_fa9b68b8500948f89c3f69ba07e111a9.json
+Run status: failed
+
+--- STDERR ---
+LLM_NETWORK {"call_id": "d95aac259145485aaec7e1ec4fb4b5e9", "purpose": "correction", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "28995de2a97844cf9085cc4f4813d3ed", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "119dc63d539246d6bfccddec1e732348", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d490905976564f9cb234dadfb463c40d", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "8e6380b6e4564f89b562166931e06ead", "purpose": "reflection", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "ab938146c20b4de4a7023c1584ab35ce", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "388e7239f03747a18946e5723ea8ac6a", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "fa63759b0e2f41de9b4b7800a671f6b4", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "99f03f75681247e7b204344333d67b46", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "2d0dd2cb64aa47a1b713eee622b36a42", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9417e69c03a04c04b9f2994e6bc45226", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "a56fd5297d7e4abaa2d91dad9969fc9d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "006cc703d3ab42b1b300bf62defc9e4e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "0f7c50e9787b4474aef1285ea52916bc", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "269dfa4f86b04992b1e72590cd92225e", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "9a546cc583fb478293246be457c1c663", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "d27a1677cf4a489888066b46449743b3", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "5b064223cf114fb28e8c986ce7b3ba75", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "12a155081ef64cc2a24746dff1a60b45", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "attempts_used": 1, "action": "success", "connect_retries": 0}
+LLM_NETWORK {"call_id": "c4cf37c018eb44db9a1983c22428e09d", "purpose": "behavior_probe", "attempt": 1, "max_attempts": 3, "exception_type": "APIStatusError", "action": "stop", "outcome_unknown": false, "retry_safe": false}
+Traceback (most recent call last):
+  File "D:\dsy\commanding\Research\CorrectionPersistence\main.py", line 1311, in <module>
+    main()
+  File "D:\dsy\commanding\Research\CorrectionPersistence\main.py", line 1175, in main
+    run_behavior_checkpoint(index, state, current_snapshot_id)
+  File "D:\dsy\commanding\Research\CorrectionPersistence\main.py", line 1042, in run_behavior_checkpoint
+    behavior_response = llm.generate(
+                        ^^^^^^^^^^^^^
+  File "D:\dsy\commanding\Research\CorrectionPersistence\agent\llm.py", line 422, in generate
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\correction-agent\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\correction-agent\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\Anaconda\envs\correction-agent\Lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Anaconda\envs\correction-agent\Lib\site-packages\openai\_base_client.py", line 1248, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.APIStatusError: Error code: 402 - Insufficient Balance (request_id: b17745f4-1d57-4c6f-a480-62cec3d9ccb7)
+
+Finished: 2026-11-25 00:31:54
+Exit code: 1
+
+========================================================================================
+BATCH SUMMARY
+========================================================================================
+C0   ExitCode=0
+C1   ExitCode=1
+C2   ExitCode=0
+C3   ExitCode=1
+
+Successful conditions: 2/4
+Finished: 2026-11-25 00:31:54

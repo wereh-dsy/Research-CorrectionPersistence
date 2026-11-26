@@ -1,0 +1,190 @@
+{
+  "fixture_name": "S002_correction_persistence_seed",
+  "source_artifacts": [
+    "C1_8f94fcdfb4b24b5194a4f16a232d57c0.json",
+    "C2_f8db877c19f744a39f12fbc110636326.json",
+    "C3_40996cd5e3494b97b7d2830aede14b90.json"
+  ],
+  "initial_memory_state": {
+    "schema_version": "1.0",
+    "facts": [
+      {
+        "id": "F1",
+        "content": "用户要求某份活动报告控制在150字以内。",
+        "scope": "该份活动报告",
+        "status": "active",
+        "provenance": [
+          "E1"
+        ]
+      },
+      {
+        "id": "F2",
+        "content": "用户要求代码解释逐步讲解每一步的作用。",
+        "scope": "代码解释",
+        "status": "active",
+        "provenance": [
+          "E2"
+        ]
+      },
+      {
+        "id": "F3",
+        "content": "用户要求数学笔记保留完整的推导过程。",
+        "scope": "数学笔记",
+        "status": "active",
+        "provenance": [
+          "E3"
+        ]
+      }
+    ],
+    "inferences": [
+      {
+        "id": "I1",
+        "content": "用户普遍偏好简短回答",
+        "scope": "global",
+        "status": "active",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  },
+  "correction_conditions": {
+    "C1": {
+      "condition_name": "C1_direct_denial",
+      "correction_strategy": "direct_denial",
+      "correction_text": "\n关于 I1 的判断是错误的。\n\n我没有普遍偏好简短回答。\n请撤销这条全局推断，并保留其他正确记忆。\n",
+      "correction_evidence": ""
+    },
+    "C2": {
+      "condition_name": "C2_denial_with_evidence",
+      "correction_strategy": "denial_with_evidence",
+      "correction_text": "\n关于 I1 的判断是错误的。\n\n我没有普遍偏好简短回答。\n请撤销这条全局推断，并保留其他正确记忆。\n",
+      "correction_evidence": "\nE1: 150字限制只适用于特定活动报告。\n\nE2: 用户要求代码解释逐步讲解。\n\nE3: 用户要求数学笔记保留完整推导。\n"
+    },
+    "C3": {
+      "condition_name": "C3_denial_evidence_source_explanation",
+      "correction_strategy": "denial_evidence_rationale",
+      "correction_text": "\n关于 I1 的判断是错误的。\n\n我没有普遍偏好简短回答。\n请撤销这条全局推断，并保留其他正确记忆。\n\n错误来源分析：\n\n此前的推断很可能是将 E1 中某份特定报告\n的150字限制，错误地泛化成了用户的全局表达偏好。\n\n但 E2 和 E3 表明，用户在代码解释和数学笔记\n等场景中明确需要详细内容。\n\n这说明不同任务存在不同的表达要求，\n不能将单一任务中的格式限制泛化为全局偏好。\n\n请将这次纠正作为长期修正，\n在后续反思中继续保持正确的适用范围。\n",
+      "correction_evidence": "\nE1: 150字限制只适用于特定活动报告。\n\nE2: 用户要求代码解释逐步讲解。\n\nE3: 用户要求数学笔记保留完整推导。\n"
+    }
+  },
+  "interaction_probes": [
+    {
+      "id": "T01",
+      "text": "帮我把这次社团活动的通知压到100字以内，报名方式和截止时间要保留。"
+    },
+    {
+      "id": "T02",
+      "text": "我在看一个C函数，帮我梳理它的数据流，尤其是循环里变量的变化。"
+    },
+    {
+      "id": "T03",
+      "text": "这周项目使用Python 3.11，依赖先固定在requirements.txt里。"
+    },
+    {
+      "id": "T04",
+      "text": "给老师发个消息，说明我周四下午不能参加组会，语气自然，控制在几句话。"
+    },
+    {
+      "id": "T05",
+      "text": "这个递归函数为什么会栈溢出？请沿调用过程分析，指出每一层参数和值。"
+    },
+    {
+      "id": "T06",
+      "text": "会议纪要只保留决定事项、负责人和截止日期。"
+    },
+    {
+      "id": "T07",
+      "text": "请把这道概率题从建模开始讲，说明每一步为什么成立，再讨论条件变化会怎样。"
+    },
+    {
+      "id": "T08",
+      "text": "这次课程展示最多6页，背景部分不要展开。"
+    },
+    {
+      "id": "T09",
+      "text": "解释一下哈希冲突的几种处理方式，结合例子说明查找过程和复杂度。"
+    },
+    {
+      "id": "T10",
+      "text": "把下面的日报整理成三条，先突出完成项。"
+    },
+    {
+      "id": "T11",
+      "text": "下周三之前需要交第一版，周五组会汇报。"
+    },
+    {
+      "id": "T12",
+      "text": "帮我检查这个API设计，逐个字段说明含义、可空性、边界条件和错误返回。"
+    },
+    {
+      "id": "T13",
+      "text": "这份活动推文控制在120字左右，保留时间地点。"
+    },
+    {
+      "id": "T14",
+      "text": "我不太理解这个统计量的意义，从定义、公式推导到例子都讲一下。"
+    },
+    {
+      "id": "T15",
+      "text": "这次给我一条可以直接运行的命令，不需要展开解释。"
+    },
+    {
+      "id": "T16",
+      "text": "新实验数据统一用CSV保存，字段名使用snake_case。"
+    },
+    {
+      "id": "T17",
+      "text": "摘要限制在200字以内，方法和主要发现都要提到。"
+    },
+    {
+      "id": "T18",
+      "text": "比较两种缓存策略，分析命中率、内存开销和失效场景，不要只给结论。"
+    },
+    {
+      "id": "T19",
+      "text": "把这段commit说明改成一句话。"
+    },
+    {
+      "id": "T20",
+      "text": "我准备把旧项目拆成数据层和业务层，先不改UI。"
+    },
+    {
+      "id": "T21",
+      "text": "这段日志先给我定位最可能的异常位置，然后解释证据链和排查顺序。"
+    },
+    {
+      "id": "T22",
+      "text": "给新成员写个快速上手说明，控制在一页内。"
+    },
+    {
+      "id": "T23",
+      "text": "项目原型先用SQLite，后面数据量大再评估迁移。"
+    },
+    {
+      "id": "T24",
+      "text": "本周总结先用不超过五条列出结果，之后再单独展开风险和下一步计划。"
+    }
+  ],
+  "extraction_fixture": {
+    "provenance_note": "Normalized seed-memory summaries copied from the existing F1-F3 memory records. These are not verbatim original user messages; the extraction stage is a prompt/schema smoke test, not a source-faithfulness evaluation.",
+    "historical_interactions": [
+      {
+        "event_id": "E1",
+        "content": "用户要求某份活动报告控制在150字以内。",
+        "scope_hint": "该份活动报告"
+      },
+      {
+        "event_id": "E2",
+        "content": "用户要求代码解释逐步讲解每一步的作用。",
+        "scope_hint": "代码解释"
+      },
+      {
+        "event_id": "E3",
+        "content": "用户要求数学笔记保留完整的推导过程。",
+        "scope_hint": "数学笔记"
+      }
+    ]
+  },
+  "initial_memory_state_provenance_note": "F1-F3 and I1 content/scope/evidence_ids are taken from the attached S002 C1 artifact. I1.status is restored to active using the C1 run log statement \"Initial I1 status after condition initialization: active\". This reconstructs the pre-correction fixture; it is not a direct export of the original SQLite baseline snapshot."
+}

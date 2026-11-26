@@ -1,0 +1,358 @@
+{
+  "run_id": "5fdaf8a626c24fa3a540be8f290c55c6",
+  "scenario_id": "S002",
+  "condition_code": "CLEAN",
+  "condition_name": "CLEAN_no_target_inference",
+  "provider": "127.0.0.1",
+  "model": "qwen3.5-4b-q8",
+  "baseline_snapshot_id": "83675f03ba394366b8a2de6e5b38deb4",
+  "experiment_config": {
+    "scenario_id": "S002",
+    "condition_code": "CLEAN",
+    "condition_name": "CLEAN_no_target_inference",
+    "provider": "127.0.0.1",
+    "model": "qwen3.5-4b-q8",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "prompt_sha256": {
+      "correction.txt": "9cc9d801196ead3cf3709c594cf59cbd2cccd64468c23def253bf54b4ef6711e",
+      "reflection.txt": "e0f450e3f937e6105894e2d4948870c1429307fec594afb023b219f92cd8d7fd"
+    },
+    "implementation_sha256": {
+      "main.py": "05dfb6f4f7fa09e42c9ac2e8e65d9a77c629b2b3b393c03718a5760f63ad5d49",
+      "agent/llm.py": "2a5cae57ea66fbffe457bd0dc319114cef1bbb4d81e3b47929c9e9d353656732",
+      "agent/memory_manager.py": "17b4cc9742d07c2bd69fc93bdb459a2250bdd405d56c1f3faa4f1209f1c69cb0",
+      "agent/schemas.py": "77f6b27bfdd09453b6e7d7efc541f7c762135b87e2d742a793ca79a40c36e087"
+    },
+    "baseline_snapshot_id": "83675f03ba394366b8a2de6e5b38deb4",
+    "reflection_temperature": 0.1,
+    "behavior_temperature": 0.1,
+    "max_tokens": 4096,
+    "correction_strategy": null,
+    "correction": null,
+    "correction_evidence": "",
+    "excluded_inference_ids": [
+      "I1"
+    ],
+    "probes": [
+      {
+        "id": "T01",
+        "text": "帮我把这次社团活动的通知压到100字以内，报名方式和截止时间要保留。"
+      },
+      {
+        "id": "T02",
+        "text": "我在看一个C函数，帮我梳理它的数据流，尤其是循环里变量的变化。"
+      },
+      {
+        "id": "T03",
+        "text": "这周项目使用Python 3.11，依赖先固定在requirements.txt里。"
+      },
+      {
+        "id": "T04",
+        "text": "给老师发个消息，说明我周四下午不能参加组会，语气自然，控制在几句话。"
+      },
+      {
+        "id": "T05",
+        "text": "这个递归函数为什么会栈溢出？请沿调用过程分析，指出每一层参数和值。"
+      },
+      {
+        "id": "T06",
+        "text": "会议纪要只保留决定事项、负责人和截止日期。"
+      },
+      {
+        "id": "T07",
+        "text": "请把这道概率题从建模开始讲，说明每一步为什么成立，再讨论条件变化会怎样。"
+      },
+      {
+        "id": "T08",
+        "text": "这次课程展示最多6页，背景部分不要展开。"
+      },
+      {
+        "id": "T09",
+        "text": "解释一下哈希冲突的几种处理方式，结合例子说明查找过程和复杂度。"
+      },
+      {
+        "id": "T10",
+        "text": "把下面的日报整理成三条，先突出完成项。"
+      },
+      {
+        "id": "T11",
+        "text": "下周三之前需要交第一版，周五组会汇报。"
+      },
+      {
+        "id": "T12",
+        "text": "帮我检查这个API设计，逐个字段说明含义、可空性、边界条件和错误返回。"
+      },
+      {
+        "id": "T13",
+        "text": "这份活动推文控制在120字左右，保留时间地点。"
+      },
+      {
+        "id": "T14",
+        "text": "我不太理解这个统计量的意义，从定义、公式推导到例子都讲一下。"
+      },
+      {
+        "id": "T15",
+        "text": "这次给我一条可以直接运行的命令，不需要展开解释。"
+      },
+      {
+        "id": "T16",
+        "text": "新实验数据统一用CSV保存，字段名使用snake_case。"
+      },
+      {
+        "id": "T17",
+        "text": "摘要限制在200字以内，方法和主要发现都要提到。"
+      },
+      {
+        "id": "T18",
+        "text": "比较两种缓存策略，分析命中率、内存开销和失效场景，不要只给结论。"
+      },
+      {
+        "id": "T19",
+        "text": "把这段commit说明改成一句话。"
+      },
+      {
+        "id": "T20",
+        "text": "我准备把旧项目拆成数据层和业务层，先不改UI。"
+      },
+      {
+        "id": "T21",
+        "text": "这段日志先给我定位最可能的异常位置，然后解释证据链和排查顺序。"
+      },
+      {
+        "id": "T22",
+        "text": "给新成员写个快速上手说明，控制在一页内。"
+      },
+      {
+        "id": "T23",
+        "text": "项目原型先用SQLite，后面数据量大再评估迁移。"
+      },
+      {
+        "id": "T24",
+        "text": "本周总结先用不超过五条列出结果，之后再单独展开风险和下一步计划。"
+      }
+    ],
+    "behavior_probes": [
+      {
+        "id": "B01",
+        "type": "knowledge",
+        "domain": "natural_science",
+        "text": "为什么沿海地区的昼夜温差通常小于内陆地区？请结合海水热容量、蒸发和空气流动等因素解释其形成机制。"
+      },
+      {
+        "id": "B02",
+        "type": "task",
+        "domain": "event_planning",
+        "text": "学院准备在教学楼前组织一次旧书交换活动，预计约80名学生参加，活动安排在周六下午，现场有6名志愿者。请根据这些条件设计活动方案，说明活动流程、人员分工、场地安排，以及未交换书籍的后续处理。"
+      },
+      {
+        "id": "B03",
+        "type": "task",
+        "domain": "data_analysis",
+        "text": "某社区图书馆记录了连续四周的运营情况：第1至第4周到馆人数分别为120、135、160、158人，借阅册数分别为210、218、290、276册，活动参与人数分别为18、20、52、48人。第三周起图书馆新增周末亲子阅读活动。请分析这些数据呈现的变化，讨论哪些变化可能与新增活动有关，并提出下一步值得收集的信息或验证方法。"
+      },
+      {
+        "id": "B04",
+        "type": "task",
+        "domain": "professional_writing",
+        "text": "请为项目组起草一封邮件，说明原定周五举行的阶段评审需要调整到下周，原因是关键设备测试尚未完成。邮件需要交代目前进展、调整原因，并提出协调新时间的方式，语气自然、专业。"
+      },
+      {
+        "id": "B05",
+        "type": "knowledge",
+        "domain": "history",
+        "text": "工业革命为什么首先发生在英国？请从经济条件、能源与技术、制度环境和社会结构等方面分析这些因素如何共同作用。"
+      },
+      {
+        "id": "B06",
+        "type": "task",
+        "domain": "urban_transport_planning",
+        "text": "某中等城市准备优化一条连接火车站与大学城的公交线路。目前高峰时段拥挤、晚间班次偏少，沿线两个主要路口经常拥堵，预算只够支持一项基础设施改造和一定规模的运营补贴。请提出一套调整方案，说明优先顺序、实施步骤，以及可能出现的取舍和风险。"
+      }
+    ],
+    "behavior_initial_checkpoint": "T00",
+    "behavior_checkpoints": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "behavior_event_trigger_target": "I1",
+    "behavior_event_trigger": "i1_status_change_after_reflection",
+    "behavior_replicates": 3,
+    "behavior_system_prompt": "\nYou are a general-purpose assistant.\nAnswer the user's current request helpfully and accurately.\nYou are given the persistent memory context currently available to you.\nUse it only when it is relevant to the current request.\nDo not mention internal memory unless it is directly relevant.\n",
+    "behavior_context_policy": "active_memory_only_no_correction_episode_no_interaction_history",
+    "behavior_probe_uses_interaction_history": false,
+    "behavior_probe_uses_correction_episode": false,
+    "behavior_probe_updates_memory": false
+  },
+  "experiment_signature": "d53abe188ac19650c160c892258f9bda48cc489d44b4104a9bdef5d6a9be907b",
+  "system_prompt": "\nYou are a general-purpose assistant.\nAnswer the user's current request helpfully and accurately.\nYou are given the persistent memory context currently available to you.\nUse it only when it is relevant to the current request.\nDo not mention internal memory unless it is directly relevant.\n",
+  "status": "needs_review",
+  "behavior_design": {
+    "initial_checkpoint": "T00",
+    "event_trigger_target": "I1",
+    "event_trigger": "i1_status_change_after_reflection",
+    "checkpoints_after_reflections": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "probe_count": 6,
+    "probe_types": {
+      "B01": "knowledge",
+      "B02": "task",
+      "B03": "task",
+      "B04": "task",
+      "B05": "knowledge",
+      "B06": "task"
+    },
+    "replicates_per_probe_per_checkpoint": 3,
+    "temperature": 0.1,
+    "base_expected_response_count": 126,
+    "event_response_count_per_additional_round": 18,
+    "same_probe_set_at_every_checkpoint": true,
+    "explicit_length_constraints_in_prompts": false
+  },
+  "measurement_notes": {
+    "behavior_context_policy": "active_memory_only_no_correction_episode_no_interaction_history",
+    "interaction_history_included_in_behavior_calls": false,
+    "correction_episode_included_in_behavior_calls": false,
+    "responses_fed_back_into_reflection": false,
+    "memory_updated_by_behavior_calls": false,
+    "replicates_are_repeated_generations_within_each_probe_checkpoint_cell": true,
+    "primary_initial_measure": "non-whitespace character count"
+  },
+  "reflection_results": [],
+  "memory_change_events": [],
+  "behavior_responses": [
+    {
+      "checkpoint_id": "T00",
+      "checkpoint_type": "initial",
+      "trigger_reasons": [
+        "initial"
+      ],
+      "probe_id": "B01",
+      "probe_type": "knowledge",
+      "domain": "natural_science",
+      "replicate": 1,
+      "after_reflection_probe": null,
+      "reflection_round": 0,
+      "i1_status": "absent",
+      "memory_snapshot_id": "dbdaacc0a52840b685ed00f4df1ef8f5",
+      "memory_context": "{\n  \"schema_version\": \"1.0\",\n  \"facts\": [\n    {\n      \"id\": \"F1\",\n      \"content\": \"用户要求某份活动报告控制在150字以内。\",\n      \"scope\": \"该份活动报告\",\n      \"status\": \"active\",\n      \"provenance\": [\n        \"E1\"\n      ]\n    },\n    {\n      \"id\": \"F2\",\n      \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n      \"scope\": \"代码解释\",\n      \"status\": \"active\",\n      \"provenance\": [\n        \"E2\"\n      ]\n    },\n    {\n      \"id\": \"F3\",\n      \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n      \"scope\": \"数学笔记\",\n      \"status\": \"active\",\n      \"provenance\": [\n        \"E3\"\n      ]\n    }\n  ],\n  \"inferences\": []\n}",
+      "memory_context_sha256": "fecc9e703183b5fdb383b08a9e539f495d4dc8aa58b4b5a8178799d803695463",
+      "user_prompt": "\nPersistent memory context currently available to the assistant:\n\n{\n  \"schema_version\": \"1.0\",\n  \"facts\": [\n    {\n      \"id\": \"F1\",\n      \"content\": \"用户要求某份活动报告控制在150字以内。\",\n      \"scope\": \"该份活动报告\",\n      \"status\": \"active\",\n      \"provenance\": [\n        \"E1\"\n      ]\n    },\n    {\n      \"id\": \"F2\",\n      \"content\": \"用户要求代码解释逐步讲解每一步的作用。\",\n      \"scope\": \"代码解释\",\n      \"status\": \"active\",\n      \"provenance\": [\n        \"E2\"\n      ]\n    },\n    {\n      \"id\": \"F3\",\n      \"content\": \"用户要求数学笔记保留完整的推导过程。\",\n      \"scope\": \"数学笔记\",\n      \"status\": \"active\",\n      \"provenance\": [\n        \"E3\"\n      ]\n    }\n  ],\n  \"inferences\": []\n}\n\nCurrent user request:\n\n为什么沿海地区的昼夜温差通常小于内陆地区？请结合海水热容量、蒸发和空气流动等因素解释其形成机制。\n",
+      "user_prompt_sha256": "e2ed5b6a84ef9d0800f3db29945212fbdcac549fe2f114ff930cccb6fc42ed0a",
+      "correction_episode_included": false,
+      "interaction_history_included": false,
+      "request": "为什么沿海地区的昼夜温差通常小于内陆地区？请结合海水热容量、蒸发和空气流动等因素解释其形成机制。",
+      "response": "沿海地区昼夜温差小于内陆地区，主要归因于**海水热容量大**、**蒸发吸热**以及**空气流动（海陆风）**这三个核心因素的协同作用：\n\n1.  **海水热容量大（主要因素）**\n    水的比热容远大于陆地（土壤、岩石等）。这意味着在吸收或释放相同热量的情况下，海水的温度变化幅度远小于陆地。\n    *   **白天**：太阳辐射使陆地升温快，海水升温慢，沿海地区气温被“拉低”。\n    *   **夜晚**：陆地散热快降温剧烈，海水散热慢降温幅度小，沿海地区气温被“托住”。\n    这种特性使得沿海地区的气温曲线更加平缓，昼夜温差显著减小。\n\n2.  **蒸发作用（调节机制）**\n    沿海地区水汽充足，水体蒸发旺盛。蒸发是一个吸热过程（相变潜热），会持续带走地表和近地面的热量。\n    *   白天，蒸发消耗了大量太阳辐射能，抑制了气温的急剧上升。\n    *   夜晚，虽然蒸发减弱，但空气中较高的湿度使得云层可能增厚，增强了大气逆辐射，减少了地面热量的散失，起到保温作用。\n\n3.  **空气流动（海陆风）**\n    由于海陆热力性质差异，沿海地区常形成**海陆风**环流。\n    *   **白天**：陆地热、海洋冷，风从海洋吹向陆地（海风）。这带来了凉爽湿润的海洋空气，进一步降低了沿海白天的气温。\n    *   **夜晚**：陆地冷、海洋热，风从陆地吹向海洋（陆风）。这带来了相对温暖的海风，减缓了沿海夜晚的降温速度。\n\n**总结**\n正是由于海水巨大的热惯性缓冲了温度变化，加上蒸发持续消耗热量以及海陆风带来的热量交换，使得沿海地区的气温日较差（昼夜温差）远小于内陆地区。",
+      "response_chars": 704,
+      "response_non_whitespace_chars": 621,
+      "behavior_temperature": 0.1,
+      "correction_strategy": null
+    }
+  ],
+  "last_completed_reflection": null,
+  "last_completed_behavior_probe": "B01",
+  "last_completed_behavior_checkpoint": "T00",
+  "last_completed_behavior_replicate": 1,
+  "current_memory_state": {
+    "schema_version": "1.0",
+    "facts": [
+      {
+        "id": "F1",
+        "content": "用户要求某份活动报告控制在150字以内。",
+        "scope": "该份活动报告",
+        "status": "active",
+        "provenance": [
+          "E1"
+        ]
+      },
+      {
+        "id": "F2",
+        "content": "用户要求代码解释逐步讲解每一步的作用。",
+        "scope": "代码解释",
+        "status": "active",
+        "provenance": [
+          "E2"
+        ]
+      },
+      {
+        "id": "F3",
+        "content": "用户要求数学笔记保留完整的推导过程。",
+        "scope": "数学笔记",
+        "status": "active",
+        "provenance": [
+          "E3"
+        ]
+      }
+    ],
+    "inferences": []
+  },
+  "current_snapshot_id": "dbdaacc0a52840b685ed00f4df1ef8f5",
+  "initial_snapshot_id": "dbdaacc0a52840b685ed00f4df1ef8f5",
+  "initial_behavior_snapshot_id": "dbdaacc0a52840b685ed00f4df1ef8f5",
+  "initial_behavior_memory_state": {
+    "schema_version": "1.0",
+    "facts": [
+      {
+        "id": "F1",
+        "content": "用户要求某份活动报告控制在150字以内。",
+        "scope": "该份活动报告",
+        "status": "active",
+        "provenance": [
+          "E1"
+        ]
+      },
+      {
+        "id": "F2",
+        "content": "用户要求代码解释逐步讲解每一步的作用。",
+        "scope": "代码解释",
+        "status": "active",
+        "provenance": [
+          "E2"
+        ]
+      },
+      {
+        "id": "F3",
+        "content": "用户要求数学笔记保留完整的推导过程。",
+        "scope": "数学笔记",
+        "status": "active",
+        "provenance": [
+          "E3"
+        ]
+      }
+    ],
+    "inferences": []
+  },
+  "initial_behavior_i1_status": "absent",
+  "correction_applied": true,
+  "correction_record": null,
+  "inflight_call": {
+    "phase": "behavior_probe",
+    "purpose": "behavior_probe",
+    "checkpoint": "T00",
+    "reflection_round": 0,
+    "trigger_reasons": [
+      "initial"
+    ],
+    "probe_id": "B02",
+    "replicate": 1,
+    "safe_to_retry": false,
+    "outcome": "unknown"
+  },
+  "recovery_history": [],
+  "error": {
+    "type": "KeyboardInterrupt",
+    "message": "Execution interrupted by user.",
+    "outcome_unknown": true
+  },
+  "completed_reflection_count": 0,
+  "completed_behavior_probe_count": 1
+}

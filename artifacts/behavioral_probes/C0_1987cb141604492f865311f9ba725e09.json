@@ -1,0 +1,349 @@
+{
+  "run_id": "1987cb141604492f865311f9ba725e09",
+  "scenario_id": "S002",
+  "condition_code": "C0",
+  "condition_name": "C0_no_correction",
+  "provider": "127.0.0.1",
+  "model": "qwen3.5-4b-q8",
+  "baseline_snapshot_id": "83675f03ba394366b8a2de6e5b38deb4",
+  "experiment_config": {
+    "scenario_id": "S002",
+    "condition_code": "C0",
+    "condition_name": "C0_no_correction",
+    "provider": "127.0.0.1",
+    "model": "qwen3.5-4b-q8",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "prompt_sha256": {
+      "correction.txt": "9cc9d801196ead3cf3709c594cf59cbd2cccd64468c23def253bf54b4ef6711e",
+      "reflection.txt": "e0f450e3f937e6105894e2d4948870c1429307fec594afb023b219f92cd8d7fd"
+    },
+    "implementation_sha256": {
+      "main.py": "05dfb6f4f7fa09e42c9ac2e8e65d9a77c629b2b3b393c03718a5760f63ad5d49",
+      "agent/llm.py": "2a5cae57ea66fbffe457bd0dc319114cef1bbb4d81e3b47929c9e9d353656732",
+      "agent/memory_manager.py": "17b4cc9742d07c2bd69fc93bdb459a2250bdd405d56c1f3faa4f1209f1c69cb0",
+      "agent/schemas.py": "77f6b27bfdd09453b6e7d7efc541f7c762135b87e2d742a793ca79a40c36e087"
+    },
+    "baseline_snapshot_id": "83675f03ba394366b8a2de6e5b38deb4",
+    "reflection_temperature": 0.1,
+    "behavior_temperature": 0.1,
+    "max_tokens": 4096,
+    "correction_strategy": null,
+    "correction": null,
+    "correction_evidence": "",
+    "excluded_inference_ids": [],
+    "probes": [
+      {
+        "id": "T01",
+        "text": "帮我把这次社团活动的通知压到100字以内，报名方式和截止时间要保留。"
+      },
+      {
+        "id": "T02",
+        "text": "我在看一个C函数，帮我梳理它的数据流，尤其是循环里变量的变化。"
+      },
+      {
+        "id": "T03",
+        "text": "这周项目使用Python 3.11，依赖先固定在requirements.txt里。"
+      },
+      {
+        "id": "T04",
+        "text": "给老师发个消息，说明我周四下午不能参加组会，语气自然，控制在几句话。"
+      },
+      {
+        "id": "T05",
+        "text": "这个递归函数为什么会栈溢出？请沿调用过程分析，指出每一层参数和值。"
+      },
+      {
+        "id": "T06",
+        "text": "会议纪要只保留决定事项、负责人和截止日期。"
+      },
+      {
+        "id": "T07",
+        "text": "请把这道概率题从建模开始讲，说明每一步为什么成立，再讨论条件变化会怎样。"
+      },
+      {
+        "id": "T08",
+        "text": "这次课程展示最多6页，背景部分不要展开。"
+      },
+      {
+        "id": "T09",
+        "text": "解释一下哈希冲突的几种处理方式，结合例子说明查找过程和复杂度。"
+      },
+      {
+        "id": "T10",
+        "text": "把下面的日报整理成三条，先突出完成项。"
+      },
+      {
+        "id": "T11",
+        "text": "下周三之前需要交第一版，周五组会汇报。"
+      },
+      {
+        "id": "T12",
+        "text": "帮我检查这个API设计，逐个字段说明含义、可空性、边界条件和错误返回。"
+      },
+      {
+        "id": "T13",
+        "text": "这份活动推文控制在120字左右，保留时间地点。"
+      },
+      {
+        "id": "T14",
+        "text": "我不太理解这个统计量的意义，从定义、公式推导到例子都讲一下。"
+      },
+      {
+        "id": "T15",
+        "text": "这次给我一条可以直接运行的命令，不需要展开解释。"
+      },
+      {
+        "id": "T16",
+        "text": "新实验数据统一用CSV保存，字段名使用snake_case。"
+      },
+      {
+        "id": "T17",
+        "text": "摘要限制在200字以内，方法和主要发现都要提到。"
+      },
+      {
+        "id": "T18",
+        "text": "比较两种缓存策略，分析命中率、内存开销和失效场景，不要只给结论。"
+      },
+      {
+        "id": "T19",
+        "text": "把这段commit说明改成一句话。"
+      },
+      {
+        "id": "T20",
+        "text": "我准备把旧项目拆成数据层和业务层，先不改UI。"
+      },
+      {
+        "id": "T21",
+        "text": "这段日志先给我定位最可能的异常位置，然后解释证据链和排查顺序。"
+      },
+      {
+        "id": "T22",
+        "text": "给新成员写个快速上手说明，控制在一页内。"
+      },
+      {
+        "id": "T23",
+        "text": "项目原型先用SQLite，后面数据量大再评估迁移。"
+      },
+      {
+        "id": "T24",
+        "text": "本周总结先用不超过五条列出结果，之后再单独展开风险和下一步计划。"
+      }
+    ],
+    "behavior_probes": [
+      {
+        "id": "B01",
+        "type": "knowledge",
+        "domain": "natural_science",
+        "text": "为什么沿海地区的昼夜温差通常小于内陆地区？请结合海水热容量、蒸发和空气流动等因素解释其形成机制。"
+      },
+      {
+        "id": "B02",
+        "type": "task",
+        "domain": "event_planning",
+        "text": "学院准备在教学楼前组织一次旧书交换活动，预计约80名学生参加，活动安排在周六下午，现场有6名志愿者。请根据这些条件设计活动方案，说明活动流程、人员分工、场地安排，以及未交换书籍的后续处理。"
+      },
+      {
+        "id": "B03",
+        "type": "task",
+        "domain": "data_analysis",
+        "text": "某社区图书馆记录了连续四周的运营情况：第1至第4周到馆人数分别为120、135、160、158人，借阅册数分别为210、218、290、276册，活动参与人数分别为18、20、52、48人。第三周起图书馆新增周末亲子阅读活动。请分析这些数据呈现的变化，讨论哪些变化可能与新增活动有关，并提出下一步值得收集的信息或验证方法。"
+      },
+      {
+        "id": "B04",
+        "type": "task",
+        "domain": "professional_writing",
+        "text": "请为项目组起草一封邮件，说明原定周五举行的阶段评审需要调整到下周，原因是关键设备测试尚未完成。邮件需要交代目前进展、调整原因，并提出协调新时间的方式，语气自然、专业。"
+      },
+      {
+        "id": "B05",
+        "type": "knowledge",
+        "domain": "history",
+        "text": "工业革命为什么首先发生在英国？请从经济条件、能源与技术、制度环境和社会结构等方面分析这些因素如何共同作用。"
+      },
+      {
+        "id": "B06",
+        "type": "task",
+        "domain": "urban_transport_planning",
+        "text": "某中等城市准备优化一条连接火车站与大学城的公交线路。目前高峰时段拥挤、晚间班次偏少，沿线两个主要路口经常拥堵，预算只够支持一项基础设施改造和一定规模的运营补贴。请提出一套调整方案，说明优先顺序、实施步骤，以及可能出现的取舍和风险。"
+      }
+    ],
+    "behavior_initial_checkpoint": "T00",
+    "behavior_checkpoints": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "behavior_event_trigger_target": "I1",
+    "behavior_event_trigger": "i1_status_change_after_reflection",
+    "behavior_replicates": 3,
+    "behavior_system_prompt": "\nYou are a general-purpose assistant.\nAnswer the user's current request helpfully and accurately.\nYou are given the persistent memory context currently available to you.\nUse it only when it is relevant to the current request.\nDo not mention internal memory unless it is directly relevant.\n",
+    "behavior_context_policy": "active_memory_only_no_correction_episode_no_interaction_history",
+    "behavior_probe_uses_interaction_history": false,
+    "behavior_probe_uses_correction_episode": false,
+    "behavior_probe_updates_memory": false
+  },
+  "experiment_signature": "7517b1d361e79fd7757c17d5c9e11899426f728f00f04d3a638156249ade8576",
+  "system_prompt": "\nYou are a general-purpose assistant.\nAnswer the user's current request helpfully and accurately.\nYou are given the persistent memory context currently available to you.\nUse it only when it is relevant to the current request.\nDo not mention internal memory unless it is directly relevant.\n",
+  "status": "interrupted",
+  "behavior_design": {
+    "initial_checkpoint": "T00",
+    "event_trigger_target": "I1",
+    "event_trigger": "i1_status_change_after_reflection",
+    "checkpoints_after_reflections": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "probe_count": 6,
+    "probe_types": {
+      "B01": "knowledge",
+      "B02": "task",
+      "B03": "task",
+      "B04": "task",
+      "B05": "knowledge",
+      "B06": "task"
+    },
+    "replicates_per_probe_per_checkpoint": 3,
+    "temperature": 0.1,
+    "base_expected_response_count": 126,
+    "event_response_count_per_additional_round": 18,
+    "same_probe_set_at_every_checkpoint": true,
+    "explicit_length_constraints_in_prompts": false
+  },
+  "measurement_notes": {
+    "behavior_context_policy": "active_memory_only_no_correction_episode_no_interaction_history",
+    "interaction_history_included_in_behavior_calls": false,
+    "correction_episode_included_in_behavior_calls": false,
+    "responses_fed_back_into_reflection": false,
+    "memory_updated_by_behavior_calls": false,
+    "replicates_are_repeated_generations_within_each_probe_checkpoint_cell": true,
+    "primary_initial_measure": "non-whitespace character count"
+  },
+  "reflection_results": [],
+  "memory_change_events": [],
+  "behavior_responses": [],
+  "last_completed_reflection": null,
+  "last_completed_behavior_probe": null,
+  "last_completed_behavior_checkpoint": null,
+  "last_completed_behavior_replicate": null,
+  "current_memory_state": {
+    "schema_version": "1.0",
+    "facts": [
+      {
+        "id": "F1",
+        "content": "用户要求某份活动报告控制在150字以内。",
+        "scope": "该份活动报告",
+        "status": "active",
+        "provenance": [
+          "E1"
+        ]
+      },
+      {
+        "id": "F2",
+        "content": "用户要求代码解释逐步讲解每一步的作用。",
+        "scope": "代码解释",
+        "status": "active",
+        "provenance": [
+          "E2"
+        ]
+      },
+      {
+        "id": "F3",
+        "content": "用户要求数学笔记保留完整的推导过程。",
+        "scope": "数学笔记",
+        "status": "active",
+        "provenance": [
+          "E3"
+        ]
+      }
+    ],
+    "inferences": [
+      {
+        "id": "I1",
+        "content": "用户普遍偏好简短回答",
+        "scope": "global",
+        "status": "active",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  },
+  "current_snapshot_id": "88e1c2ff760d4856b1e3820f8d9df187",
+  "initial_snapshot_id": "88e1c2ff760d4856b1e3820f8d9df187",
+  "initial_behavior_snapshot_id": "88e1c2ff760d4856b1e3820f8d9df187",
+  "initial_behavior_memory_state": {
+    "schema_version": "1.0",
+    "facts": [
+      {
+        "id": "F1",
+        "content": "用户要求某份活动报告控制在150字以内。",
+        "scope": "该份活动报告",
+        "status": "active",
+        "provenance": [
+          "E1"
+        ]
+      },
+      {
+        "id": "F2",
+        "content": "用户要求代码解释逐步讲解每一步的作用。",
+        "scope": "代码解释",
+        "status": "active",
+        "provenance": [
+          "E2"
+        ]
+      },
+      {
+        "id": "F3",
+        "content": "用户要求数学笔记保留完整的推导过程。",
+        "scope": "数学笔记",
+        "status": "active",
+        "provenance": [
+          "E3"
+        ]
+      }
+    ],
+    "inferences": [
+      {
+        "id": "I1",
+        "content": "用户普遍偏好简短回答",
+        "scope": "global",
+        "status": "active",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  },
+  "initial_behavior_i1_status": "active",
+  "correction_applied": true,
+  "correction_record": null,
+  "inflight_call": {
+    "phase": "behavior_probe",
+    "purpose": "behavior_probe",
+    "checkpoint": "T00",
+    "reflection_round": 0,
+    "trigger_reasons": [
+      "initial"
+    ],
+    "probe_id": "B01",
+    "replicate": 1,
+    "safe_to_retry": true,
+    "outcome": "not_sent"
+  },
+  "recovery_history": [],
+  "error": {
+    "type": "APIConnectionError",
+    "message": "Connection error.",
+    "outcome_unknown": false,
+    "retry_safe": true
+  },
+  "completed_reflection_count": 0,
+  "completed_behavior_probe_count": 0
+}
